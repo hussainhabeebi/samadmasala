@@ -490,7 +490,56 @@
         .btn-close { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; color: #999; }
 
         /* ============================
-           12. DESKTOP OPTIMIZATIONS
+           12. TOAST / BADGES / WISHLIST
+           ============================ */
+        #toast-container {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            z-index: 2100; display: flex; flex-direction: column; gap: 8px;
+            width: 90%; max-width: 360px; pointer-events: none;
+        }
+        .toast {
+            background: var(--color-dark); color: white;
+            padding: 12px 18px; border-radius: 10px; font-size: 0.85rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            opacity: 0; transform: translateY(-10px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        .discount-badge {
+            background: #E8F7EE; color: #1B873F;
+            font-size: 0.75rem; font-weight: 700;
+            padding: 3px 9px; border-radius: 6px; margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .product-rating {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 0.8rem; color: #666; margin-bottom: 10px;
+        }
+        .product-rating .stars { color: var(--color-gold); letter-spacing: 1px; }
+
+        .wish-btn {
+            position: absolute; top: 15px; right: 15px; z-index: 10;
+            width: 36px; height: 36px; border-radius: 50%; background: white;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: 1.15rem; color: #aaa;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .wish-btn:active { transform: scale(0.9); }
+        .wish-btn.active { color: #E02424; }
+
+        .video-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.8rem; color: #666; text-decoration: none;
+            margin-bottom: 15px; font-weight: 500;
+        }
+        .video-link i { color: var(--color-gold); font-size: 1.1rem; }
+        .video-link:hover { color: var(--color-dark); }
+
+        /* ============================
+           13. DESKTOP OPTIMIZATIONS
            ============================ */
         @media (min-width: 1024px) {
             body { background: #f4f4f4; padding-bottom: 0; }
@@ -527,8 +576,9 @@
         </a>
 
         <div class="app-actions">
-            <button class="icon-btn" title="Wishlist" aria-label="Wishlist">
+            <button class="icon-btn" title="Wishlist" aria-label="View wishlist" onclick="openWishlist()">
                 <i class="ph ph-heart" aria-hidden="true"></i>
+                <span class="badge-notification" id="header-wishlist-badge">0</span>
             </button>
 
             <button class="icon-btn" title="Cart" aria-label="Open cart" onclick="openModal()">
@@ -572,6 +622,9 @@
             <!-- PRODUCT 1: BIRIYANI MASALA -->
             <article class="product-item">
                 <div class="promo-badge">BEST SELLER</div>
+                <button class="wish-btn" id="wish-p1" aria-label="Add to wishlist" onclick="toggleWishlist('p1', 'Biriyani Masala', this)">
+                    <i class="ph ph-heart" aria-hidden="true"></i>
+                </button>
                 <div class="img-wrapper">
                     <img src="Samad-Biriyani-Masala-2.png" alt="Samad Biriyani Masala pack" loading="lazy">
                 </div>
@@ -579,9 +632,18 @@
                 <h3>Samad Biriyani Masala</h3>
                 <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px;">Restaurant Style Malabar Biriyani</p>
 
+                <div class="product-rating">
+                    <span class="stars">★★★★★</span> 4.8 · 120+ orders
+                </div>
+
+                <a href="https://www.youtube.com/shorts/@abdulsamadkuttur" target="_blank" rel="noopener" class="video-link">
+                    <i class="ph ph-play-circle" aria-hidden="true"></i> Watch how it's made
+                </a>
+
                 <div class="pricing-block">
                     <span class="price-strike" id="old-price-p1">₹220</span>
                     <span class="price-final" id="new-price-p1">₹150</span>
+                    <span class="discount-badge" id="discount-p1">-32%</span>
                 </div>
 
                 <div class="weight-selector" role="group" aria-label="Select weight">
@@ -598,6 +660,9 @@
             <!-- PRODUCT 2: ARABIC MASALA -->
             <article class="product-item">
                 <div class="promo-badge" style="background: var(--color-gold); color: black;">PREMIUM</div>
+                <button class="wish-btn" id="wish-p2" aria-label="Add to wishlist" onclick="toggleWishlist('p2', 'Arabic Masala', this)">
+                    <i class="ph ph-heart" aria-hidden="true"></i>
+                </button>
                 <div class="img-wrapper">
                     <img src="Samad-arabic-Masala-2.png" alt="Royal Arabic Masala pack" loading="lazy">
                 </div>
@@ -605,9 +670,18 @@
                 <h3>Royal Arabic Masala</h3>
                 <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px;">For Mandi & Kabsa</p>
 
+                <div class="product-rating">
+                    <span class="stars">★★★★★</span> 4.7 · 85+ orders
+                </div>
+
+                <a href="https://www.youtube.com/results?search_query=abdul+samad+kuttur+mandi" target="_blank" rel="noopener" class="video-link">
+                    <i class="ph ph-play-circle" aria-hidden="true"></i> Watch how it's made
+                </a>
+
                 <div class="pricing-block">
                     <span class="price-strike" id="old-price-p2">₹220</span>
                     <span class="price-final" id="new-price-p2">₹150</span>
+                    <span class="discount-badge" id="discount-p2">-32%</span>
                 </div>
 
                 <div class="weight-selector" role="group" aria-label="Select weight">
@@ -798,6 +872,8 @@
         <span id="float-total" style="font-family: var(--font-royal); font-size: 1.2rem;">₹0</span>
     </button>
 
+    <div id="toast-container" aria-live="polite"></div>
+
     <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Your order">
         <div id="modal-box">
             <span class="btn-close" onclick="closeModal()" role="button" aria-label="Close">&times;</span>
@@ -848,8 +924,29 @@
         el.innerText = words[wordIndex];
     }, 2500);
 
+    // --- STORAGE KEYS ---
+    const CART_KEY = 'samad_cart';
+    const CUSTOMER_KEY = 'samad_customer';
+    const WISHLIST_KEY = 'samad_wishlist';
+
+    // --- TOAST ---
+    function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = message;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('show'));
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 2500);
+    }
+
     // --- CART SYSTEM ---
-    let cart = [];
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
     const courierCharge = 50;
 
     let currentSel = {
@@ -864,6 +961,7 @@
 
         document.getElementById(`new-price-${pid}`).innerText = '₹' + newPrice;
         document.getElementById(`old-price-${pid}`).innerText = '₹' + oldPrice;
+        document.getElementById(`discount-${pid}`).innerText = '-' + Math.round((1 - newPrice / oldPrice) * 100) + '%';
 
         currentSel[pid] = { price: newPrice, weight: weight };
     }
@@ -890,6 +988,8 @@
     }
 
     function updateCartUI() {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
         const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
 
         document.getElementById('nav-badge').innerText = totalQty;
@@ -910,8 +1010,9 @@
     }
 
     function openModal() {
-        if (cart.length === 0) { alert('Your cart is empty!'); return; }
+        if (cart.length === 0) { showToast('Your cart is empty!'); return; }
         renderCartList();
+        prefillCustomerDetails();
         document.getElementById('modal-overlay').style.display = 'flex';
     }
 
@@ -959,14 +1060,27 @@
         }
     }
 
+    function prefillCustomerDetails() {
+        const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || 'null');
+        if (!saved) return;
+        document.getElementById('cust-name').value = saved.name || '';
+        document.getElementById('cust-phone').value = saved.phone || '';
+        document.getElementById('cust-address').value = saved.address || '';
+    }
+
     function sendWhatsApp() {
         const name = document.getElementById('cust-name').value;
         const phone = document.getElementById('cust-phone').value;
         const address = document.getElementById('cust-address').value;
 
-        if (!name || !phone || !address) { alert('Please fill all shipping details'); return; }
+        if (!name || !phone || !address) { showToast('Please fill all shipping details'); return; }
 
-        let msg = `*NEW ORDER - SAMAD MASALA*%0a------------------------%0a`;
+        localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ name, phone, address }));
+
+        const orderId = 'SM' + Date.now().toString().slice(-6);
+        const orderDate = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+        let msg = `*NEW ORDER - SAMAD MASALA*%0aOrder ID: ${orderId}%0aDate: ${orderDate}%0a------------------------%0a`;
         msg += `Name: ${name}%0aPhone: ${phone}%0aAddress: ${address}%0a%0a`;
         msg += `*Order Details:*%0a`;
 
@@ -986,6 +1100,52 @@
 
         window.location.href = `https://wa.me/918547819465?text=${msg}`;
     }
+
+    // --- WISHLIST ---
+    let wishlist = JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]');
+
+    function saveWishlist() {
+        localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+        document.getElementById('header-wishlist-badge').innerText = wishlist.length;
+        document.getElementById('header-wishlist-badge').classList.toggle('active', wishlist.length > 0);
+    }
+
+    function toggleWishlist(pid, name, btn) {
+        const icon = btn.querySelector('i');
+        const idx = wishlist.findIndex(item => item.id === pid);
+
+        if (idx > -1) {
+            wishlist.splice(idx, 1);
+            btn.classList.remove('active');
+            icon.className = 'ph ph-heart';
+            showToast(`Removed ${name} from wishlist`);
+        } else {
+            wishlist.push({ id: pid, name: name });
+            btn.classList.add('active');
+            icon.className = 'ph ph-heart-fill';
+            showToast(`Added ${name} to wishlist`);
+        }
+
+        saveWishlist();
+    }
+
+    function openWishlist() {
+        if (wishlist.length === 0) { showToast('Your wishlist is empty'); return; }
+        showToast('Wishlist: ' + wishlist.map(item => item.name).join(', '));
+    }
+
+    function restoreWishlistUI() {
+        wishlist.forEach(item => {
+            const btn = document.getElementById(`wish-${item.id}`);
+            if (!btn) return;
+            btn.classList.add('active');
+            btn.querySelector('i').className = 'ph ph-heart-fill';
+        });
+        saveWishlist();
+    }
+
+    restoreWishlistUI();
+    updateCartUI();
 
     // --- FOOTER RECIPE REVEAL ---
     function showRecipe(city, text, query) {
