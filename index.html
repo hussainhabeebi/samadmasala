@@ -21,7 +21,10 @@
 
     <title>Samad Masala | Authentic Kerala Biriyani & Arabic Masala Online</title>
     <meta name="description" content="Shop Samad Masala online for restaurant-style Malabar Biriyani Masala and Royal Arabic Masala (Mandi & Kabsa). 100% natural spices, chef approved, delivered across Kerala.">
-    <link rel="canonical" href="https://samadmasala.com/">
+    <link rel="canonical" href="https://samadmasala.com/" id="canonical-link">
+    <link rel="alternate" hreflang="en" href="https://samadmasala.com/">
+    <link rel="alternate" hreflang="ml" href="https://samadmasala.com/?lang=ml">
+    <link rel="alternate" hreflang="x-default" href="https://samadmasala.com/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -47,7 +50,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
 
     <script type="application/ld+json">
@@ -119,8 +122,8 @@
             --color-white: #FFFFFF;
             --color-bg: #FAFAFA;
             --color-green: #25D366;
-            --font-body: 'Outfit', sans-serif;
-            --font-royal: 'Playfair Display', serif;
+            --font-body: 'Outfit', 'Noto Sans Malayalam', sans-serif;
+            --font-royal: 'Playfair Display', 'Noto Sans Malayalam', serif;
             --radius-std: 16px;
             --shadow-light: 0 8px 24px rgba(0,0,0,0.06);
 
@@ -553,7 +556,88 @@
         .video-link:hover { color: var(--color-dark); }
 
         /* ============================
-           13. DESKTOP OPTIMIZATIONS
+           13. LANGUAGE TOGGLE
+           ============================ */
+        .lang-toggle {
+            border: 1px solid #ddd; border-radius: 50px; padding: 6px 14px;
+            font-size: 0.85rem; font-weight: 600; color: var(--color-dark); background: white;
+            font-family: 'Noto Sans Malayalam', var(--font-body);
+        }
+        .lang-toggle:hover { border-color: var(--color-gold-text); color: var(--color-gold-text); }
+        .lang-toggle-hero {
+            position: absolute; top: 14px; right: 14px; z-index: 5;
+            background: rgba(255,255,255,0.92); border-color: transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        @media (min-width: 1024px) { .lang-toggle-hero { display: none; } }
+
+        body.lang-ml { line-height: 1.6; }
+        body.lang-ml .btn-add, body.lang-ml .promo-badge, body.lang-ml .trust-card span,
+        body.lang-ml .btn-confirm, body.lang-ml .kb-title { letter-spacing: 0; }
+        body.lang-ml .rotating-title { font-size: 2rem; line-height: 1.3; }
+        body.lang-ml .nav-link { font-size: 0.65rem; }
+        body.lang-ml .trust-card { min-width: 110px; }
+
+        /* ============================
+           14. MASALA PLANNER
+           ============================ */
+        #planner { padding: 10px 20px 30px; }
+        .planner-intro { color: #666; font-size: 0.9rem; margin: -8px 0 16px; }
+        .planner-card {
+            background: white; border: 1px solid #f0f0f0; border-radius: var(--radius-std);
+            padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .planner-fields { display: grid; gap: 14px; margin-bottom: 18px; }
+        .planner-field label { display: block; font-size: 0.8rem; font-weight: 600; color: #555; margin-bottom: 6px; }
+        .planner-field select {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px;
+            background: #f9f9f9; font-family: inherit; font-size: 0.95rem; color: var(--color-dark);
+        }
+        .stepper { display: flex; align-items: center; gap: 10px; }
+        .stepper button {
+            width: 44px; height: 44px; border-radius: 10px; background: #f5f5f5;
+            font-size: 1.3rem; font-weight: 600; color: var(--color-dark);
+        }
+        .stepper input {
+            width: 80px; text-align: center; padding: 10px; border: 1px solid #ddd; border-radius: 10px;
+            font-size: 1.1rem; font-weight: 700; background: #fff;
+        }
+        .planner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        .planner-stat { background: #F9F9F9; border-radius: 12px; padding: 12px 8px; text-align: center; }
+        .planner-stat span { display: block; font-size: 0.7rem; color: #777; text-transform: uppercase; letter-spacing: 0.5px; }
+        .planner-stat strong { font-family: var(--font-royal); font-size: 1.3rem; }
+        .planner-stat.highlight { background: var(--color-dark); color: white; }
+        .planner-stat.highlight span { color: var(--color-gold); }
+        .planner-rec { font-size: 0.95rem; margin-bottom: 12px; }
+        .planner-rec strong { color: var(--color-dark); }
+        .planner-note { font-size: 0.75rem; color: #888; margin-top: 10px; }
+
+        /* ============================
+           15. RECIPES
+           ============================ */
+        #recipes { padding: 0 20px 40px; }
+        .recipe-grid { display: grid; gap: 14px; }
+        .recipe-card {
+            display: flex; align-items: center; gap: 14px; text-decoration: none;
+            background: white; border: 1px solid #f0f0f0; border-radius: var(--radius-std);
+            padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: border-color 0.2s;
+        }
+        .recipe-card:hover { border-color: var(--color-gold); }
+        .recipe-card .rc-icon {
+            width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; background: var(--color-dark);
+            color: var(--color-gold); display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+        }
+        .recipe-card h3 { font-size: 1.05rem; margin-bottom: 2px; }
+        .recipe-card p { font-size: 0.8rem; color: #777; }
+        .recipe-card .rc-cta { margin-left: auto; color: var(--color-gold-text); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+        .btn-recipe {
+            display: inline-flex; align-items: center; gap: 8px; margin-left: 8px;
+            border: 1px solid var(--footer-gold); color: var(--footer-gold); padding: 9px 18px;
+            border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+        }
+
+        /* ============================
+           16. DESKTOP OPTIMIZATIONS
            ============================ */
         @media (min-width: 1024px) {
             body { background: #f4f4f4; padding-bottom: 0; }
@@ -577,6 +661,13 @@
             .city-grid { gap: 15px; }
             .biryani-card { min-width: 180px; }
             .video-grid { grid-template-columns: repeat(4, 1fr); }
+
+            #planner, #recipes { max-width: 900px; margin: 0 auto; padding-left: 0; padding-right: 0; }
+            #planner { padding-top: 40px; }
+            .planner-fields { grid-template-columns: 1fr 1fr; }
+            .recipe-grid { grid-template-columns: repeat(3, 1fr); }
+            .recipe-card { flex-direction: column; align-items: flex-start; }
+            .recipe-card .rc-cta { margin-left: 0; margin-top: 6px; }
         }
     </style>
 </head>
@@ -591,6 +682,8 @@
         </a>
 
         <div class="app-actions">
+            <button class="lang-toggle" onclick="toggleLang()" data-lang-label aria-label="Switch language">മലയാളം</button>
+
             <button class="icon-btn" title="Wishlist" aria-label="View wishlist" onclick="openWishlist()">
                 <i class="ph ph-heart" aria-hidden="true"></i>
                 <span class="badge-notification" id="header-wishlist-badge">0</span>
@@ -612,31 +705,32 @@
 
         <section id="hero-section" aria-label="Featured">
             <div class="hero-container">
+                <button class="lang-toggle lang-toggle-hero" onclick="toggleLang()" data-lang-label aria-label="Switch language">മലയാളം</button>
                 <div class="hero-slide show"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=1200" alt="Kerala Malabar biriyani made with Samad Masala" loading="eager" fetchpriority="high"></div>
                 <div class="hero-slide"><img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?q=80&w=1200" alt="Fresh natural spices used in Samad Masala blends" loading="lazy"></div>
 
                 <div class="hero-text-overlay">
                     <h1 class="rotating-title">
-                        The Royal <br> <span class="highlight-text" id="text-rotator">Kerala Taste</span>
+                        <span data-i18n="hero.royal">The Royal</span> <br> <span class="highlight-text" id="text-rotator">Kerala Taste</span>
                     </h1>
-                    <p class="hero-subtext">Chef Approved. 100% Natural.</p>
+                    <p class="hero-subtext" data-i18n="hero.sub">Chef Approved. 100% Natural.</p>
                 </div>
             </div>
         </section>
 
         <div id="trust-section">
-            <div class="trust-card"><i class="ph ph-flask" aria-hidden="true"></i><span>Research</span></div>
-            <div class="trust-card"><i class="ph ph-plant" aria-hidden="true"></i><span>Natural</span></div>
-            <div class="trust-card"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>Support</span></div>
-            <div class="trust-card"><i class="ph ph-truck" aria-hidden="true"></i><span>Fast Ship</span></div>
+            <div class="trust-card"><i class="ph ph-flask" aria-hidden="true"></i><span data-i18n="trust.research">Research</span></div>
+            <div class="trust-card"><i class="ph ph-plant" aria-hidden="true"></i><span data-i18n="trust.natural">Natural</span></div>
+            <div class="trust-card"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span data-i18n="trust.support">Support</span></div>
+            <div class="trust-card"><i class="ph ph-truck" aria-hidden="true"></i><span data-i18n="trust.ship">Fast Ship</span></div>
         </div>
 
         <section id="product-container" aria-label="Shop our masalas">
-            <h2 class="section-header">Royal Collection</h2>
+            <h2 class="section-header" data-i18n="shop.title">Royal Collection</h2>
 
             <!-- PRODUCT 1: BIRIYANI MASALA -->
             <article class="product-item">
-                <div class="promo-badge">BEST SELLER</div>
+                <div class="promo-badge" data-i18n="p1.badge">BEST SELLER</div>
                 <button class="wish-btn" id="wish-p1" aria-label="Add to wishlist" onclick="toggleWishlist('p1', 'Biriyani Masala', this)">
                     <i class="ph ph-heart" aria-hidden="true"></i>
                 </button>
@@ -644,15 +738,15 @@
                     <img src="biriyani-masala-480.webp" alt="Samad Biriyani Masala pack" width="480" height="480" loading="lazy" decoding="async">
                 </div>
 
-                <h3>Samad Biriyani Masala</h3>
-                <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px;">Restaurant Style Malabar Biriyani</p>
+                <h3 data-i18n="p1.title">Samad Biriyani Masala</h3>
+                <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px;" data-i18n="p1.sub">Restaurant Style Malabar Biriyani</p>
 
                 <div class="product-rating">
-                    <span class="stars">★★★★★</span> 4.8 · 120+ orders
+                    <span class="stars">★★★★★</span> 4.8 · 120+ <span data-i18n="p.orders">orders</span>
                 </div>
 
                 <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=biriyani" target="_blank" rel="noopener" class="video-link">
-                    <i class="ph ph-play-circle" aria-hidden="true"></i> Watch how it's made
+                    <i class="ph ph-play-circle" aria-hidden="true"></i> <span data-i18n="p.watch">Watch how it's made</span>
                 </a>
 
                 <div class="pricing-block">
@@ -668,13 +762,13 @@
                 </div>
 
                 <button class="btn-add" onclick="addItem('Biriyani Masala', 'p1', this)">
-                    ADD TO CART <i class="ph ph-plus-circle" aria-hidden="true"></i>
+                    <span class="btn-add-label">ADD TO CART</span> <i class="ph ph-plus-circle" aria-hidden="true"></i>
                 </button>
             </article>
 
             <!-- PRODUCT 2: ARABIC MASALA -->
             <article class="product-item">
-                <div class="promo-badge" style="background: var(--color-gold); color: black;">PREMIUM</div>
+                <div class="promo-badge" style="background: var(--color-gold); color: black;" data-i18n="p2.badge">PREMIUM</div>
                 <button class="wish-btn" id="wish-p2" aria-label="Add to wishlist" onclick="toggleWishlist('p2', 'Arabic Masala', this)">
                     <i class="ph ph-heart" aria-hidden="true"></i>
                 </button>
@@ -682,15 +776,15 @@
                     <img src="arabic-masala-480.webp" alt="Royal Arabic Masala pack" width="480" height="480" loading="lazy" decoding="async">
                 </div>
 
-                <h3>Royal Arabic Masala</h3>
-                <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px;">For Mandi & Kabsa</p>
+                <h3 data-i18n="p2.title">Royal Arabic Masala</h3>
+                <p style="color: #666; font-size: 0.85rem; margin-bottom: 10px;" data-i18n="p2.sub">For Mandi &amp; Kabsa</p>
 
                 <div class="product-rating">
-                    <span class="stars">★★★★★</span> 4.7 · 85+ orders
+                    <span class="stars">★★★★★</span> 4.7 · 85+ <span data-i18n="p.orders">orders</span>
                 </div>
 
                 <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=mandi" target="_blank" rel="noopener" class="video-link">
-                    <i class="ph ph-play-circle" aria-hidden="true"></i> Watch how it's made
+                    <i class="ph ph-play-circle" aria-hidden="true"></i> <span data-i18n="p.watch">Watch how it's made</span>
                 </a>
 
                 <div class="pricing-block">
@@ -706,28 +800,98 @@
                 </div>
 
                 <button class="btn-add" onclick="addItem('Arabic Masala', 'p2', this)">
-                    ADD TO CART <i class="ph ph-plus-circle" aria-hidden="true"></i>
+                    <span class="btn-add-label">ADD TO CART</span> <i class="ph ph-plus-circle" aria-hidden="true"></i>
                 </button>
             </article>
         </section>
 
+        <section id="planner" aria-labelledby="planner-title">
+            <h2 class="section-header" id="planner-title" data-i18n="pl.title">Masala Planner</h2>
+            <p class="planner-intro" data-i18n="pl.intro">Tell us what you're cooking. We'll work out the masala, meat and rice you need.</p>
+
+            <div class="planner-card">
+                <div class="planner-fields">
+                    <div class="planner-field">
+                        <label for="pl-dish" data-i18n="pl.dish">What are you cooking?</label>
+                        <select id="pl-dish" onchange="renderPlanner()">
+                            <option value="chicken_biriyani" data-i18n="pl.d.chicken_biriyani">Chicken Biriyani</option>
+                            <option value="beef_biriyani" data-i18n="pl.d.beef_biriyani">Beef / Mutton Biriyani</option>
+                            <option value="chicken_mandi" data-i18n="pl.d.chicken_mandi">Chicken Mandi / Kabsa</option>
+                        </select>
+                    </div>
+                    <div class="planner-field">
+                        <label for="pl-people" data-i18n="pl.people">How many people?</label>
+                        <div class="stepper">
+                            <button type="button" onclick="stepPeople(-1)" aria-label="Fewer people">&minus;</button>
+                            <input type="number" id="pl-people" value="6" min="1" max="500" inputmode="numeric" oninput="renderPlanner()">
+                            <button type="button" onclick="stepPeople(1)" aria-label="More people">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div aria-live="polite">
+                    <div class="planner-stats">
+                        <div class="planner-stat highlight"><span data-i18n="pl.masala">Masala</span><strong id="pl-masala">-</strong></div>
+                        <div class="planner-stat"><span data-i18n="pl.meat">Meat</span><strong id="pl-meat">-</strong></div>
+                        <div class="planner-stat"><span data-i18n="pl.rice">Rice</span><strong id="pl-rice">-</strong></div>
+                    </div>
+                    <p class="planner-rec" id="pl-rec"></p>
+                </div>
+
+                <button class="btn-add" id="pl-add" onclick="addPlannerPacks()">
+                    <span id="pl-add-label">ADD TO CART</span> <i class="ph ph-plus-circle" aria-hidden="true"></i>
+                </button>
+                <p class="planner-note" data-i18n="pl.note">Approximate quantities for home cooking. Adjust masala to your taste.</p>
+            </div>
+        </section>
+
         <section id="chef-secret" aria-label="Cooking tips">
-            <h2 class="secret-title">How to get Restaurant Taste?</h2>
-            <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 20px;">Use our 3-step magic method</p>
+            <h2 class="secret-title" data-i18n="cs.title">How to get Restaurant Taste?</h2>
+            <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 20px;" data-i18n="cs.sub">Use our 3-step magic method</p>
 
             <div class="secret-grid">
                 <div class="secret-item">
                     <div class="secret-icon"><i class="ph ph-drop" aria-hidden="true"></i></div>
-                    <div class="secret-text">Marinate Meat</div>
+                    <div class="secret-text" data-i18n="cs.s1">Marinate Meat</div>
                 </div>
                 <div class="secret-item">
                     <div class="secret-icon"><i class="ph ph-fire" aria-hidden="true"></i></div>
-                    <div class="secret-text">Cook Rice 70%</div>
+                    <div class="secret-text" data-i18n="cs.s2">Cook Rice 70%</div>
                 </div>
                 <div class="secret-item">
                     <div class="secret-icon"><i class="ph ph-cooking-pot" aria-hidden="true"></i></div>
-                    <div class="secret-text">Dum for 20 Mins</div>
+                    <div class="secret-text" data-i18n="cs.s3">Dum for 20 Mins</div>
                 </div>
+            </div>
+        </section>
+
+        <section id="recipes" aria-labelledby="recipes-title">
+            <h2 class="section-header" id="recipes-title" data-i18n="rc.title">Recipes with Samad Masala</h2>
+            <div class="recipe-grid">
+                <a class="recipe-card" href="recipes/thalassery-chicken-biriyani.html">
+                    <div class="rc-icon"><i class="ph ph-crown" aria-hidden="true"></i></div>
+                    <div>
+                        <h3 data-i18n="rc.r1">Thalassery Chicken Biriyani</h3>
+                        <p data-i18n="rc.r1s">Jeerakasala rice · Serves 5–6 · 1 hr 45 min</p>
+                    </div>
+                    <span class="rc-cta" data-i18n="rc.cta">View recipe →</span>
+                </a>
+                <a class="recipe-card" href="recipes/malabar-beef-biriyani.html">
+                    <div class="rc-icon"><i class="ph ph-users-three" aria-hidden="true"></i></div>
+                    <div>
+                        <h3 data-i18n="rc.r2">Malabar Beef Biriyani</h3>
+                        <p data-i18n="rc.r2s">Kalyana style · Serves 5–6 · 2 hr 15 min</p>
+                    </div>
+                    <span class="rc-cta" data-i18n="rc.cta">View recipe →</span>
+                </a>
+                <a class="recipe-card" href="recipes/chicken-mandi.html">
+                    <div class="rc-icon"><i class="ph ph-fire" aria-hidden="true"></i></div>
+                    <div>
+                        <h3 data-i18n="rc.r3">Chicken Mandi at Home</h3>
+                        <p data-i18n="rc.r3s">No oven needed · Serves 4 · 1 hr 30 min + marinating</p>
+                    </div>
+                    <span class="rc-cta" data-i18n="rc.cta">View recipe →</span>
+                </a>
             </div>
         </section>
 
@@ -736,87 +900,90 @@
 
     <footer class="main-footer" id="footer">
 
-        <h2 class="footer-section-title">Explore Kerala Biriyani Styles</h2>
-        <p style="text-align: center; font-size: 0.8rem; color: #777; margin-bottom: 20px;">Tap a card to reveal the secret & video</p>
+        <h2 class="footer-section-title" data-i18n="ft.styles">Explore Kerala Biriyani Styles</h2>
+        <p style="text-align: center; font-size: 0.8rem; color: #777; margin-bottom: 20px;" data-i18n="ft.tap">Tap a card to reveal the secret &amp; video</p>
 
         <div class="biryani-slider">
-            <button class="biryani-card" onclick="showRecipe('Thalassery', 'The Queen of Biriyanis using Jeerakasala rice. Zero chilli powder, rich in caramelized onions & cashews.', 'thalassery+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('thalassery')">
                 <i class="ph ph-crown b-icon" aria-hidden="true"></i>
-                <div class="b-city">Thalassery</div>
-                <div class="b-style">Malabar Dum</div>
+                <div class="b-city" data-i18n="city.thalassery">Thalassery</div>
+                <div class="b-style" data-i18n="style.thalassery">Malabar Dum</div>
             </button>
 
-            <button class="biryani-card" onclick="showRecipe('Kozhikode', 'Light fluffy rice with high-heat green chillies. Served with sweet dates pickle and sulaimani.', 'kozhikode+dum+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('kozhikode')">
                 <i class="ph ph-fire b-icon" aria-hidden="true"></i>
-                <div class="b-city">Kozhikode</div>
-                <div class="b-style">Spicy Dum</div>
+                <div class="b-city" data-i18n="city.kozhikode">Kozhikode</div>
+                <div class="b-style" data-i18n="style.kozhikode">Spicy Dum</div>
             </button>
 
-            <button class="biryani-card" onclick="showRecipe('Palakkad', 'Rawther Style. Often uses Jeerakasala rice but cooked separately and mixed (Podi Dum). High on tomato and ginger.', 'rawther+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('palakkad')">
                 <i class="ph ph-mountains b-icon" aria-hidden="true"></i>
-                <div class="b-city">Palakkad</div>
-                <div class="b-style">Rawther Style</div>
+                <div class="b-city" data-i18n="city.palakkad">Palakkad</div>
+                <div class="b-style" data-i18n="style.palakkad">Rawther Style</div>
             </button>
 
-            <button class="biryani-card" onclick="showRecipe('Malappuram', 'The Wedding Special. Wood-fire cooked for smokiness. Strong fennel (perinjeerakam) aroma with big meat chunks.', 'malappuram+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('malappuram')">
                 <i class="ph ph-users-three b-icon" aria-hidden="true"></i>
-                <div class="b-city">Malappuram</div>
-                <div class="b-style">Wedding Style</div>
+                <div class="b-city" data-i18n="city.malappuram">Malappuram</div>
+                <div class="b-style" data-i18n="style.malappuram">Wedding Style</div>
             </button>
 
-            <button class="biryani-card" onclick="showRecipe('Kochi', 'A fusion style using Basmati. Richer masala with a tomato-coriander gravy base. Famous Kayees style.', 'kochi+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('kochi')">
                 <i class="ph ph-boat b-icon" aria-hidden="true"></i>
-                <div class="b-city">Kochi</div>
-                <div class="b-style">Kayees Style</div>
+                <div class="b-city" data-i18n="city.kochi">Kochi</div>
+                <div class="b-style" data-i18n="style.kochi">Kayees Style</div>
             </button>
 
-            <button class="biryani-card" onclick="showRecipe('Alappuzha', 'Kuttanadan Style. Famous for Beef or Duck roast base mixed with rice. Spicy and peppery.', 'kuttanadan+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('alappuzha')">
                 <i class="ph ph-waves b-icon" aria-hidden="true"></i>
-                <div class="b-city">Alappuzha</div>
-                <div class="b-style">Kuttanadan</div>
+                <div class="b-city" data-i18n="city.alappuzha">Alappuzha</div>
+                <div class="b-style" data-i18n="style.alappuzha">Kuttanadan</div>
             </button>
 
-            <button class="biryani-card" onclick="showRecipe('Travancore', 'Southern style (TVM). Often served with Pineapple pachadi or Boli. Rich spices, sometimes uses coconut milk.', 'trivandrum+biriyani')">
+            <button class="biryani-card" onclick="showRecipe('travancore')">
                 <i class="ph ph-sun b-icon" aria-hidden="true"></i>
-                <div class="b-city">Travancore</div>
-                <div class="b-style">Southern Style</div>
+                <div class="b-city" data-i18n="city.travancore">Travancore</div>
+                <div class="b-style" data-i18n="style.travancore">Southern Style</div>
             </button>
         </div>
 
         <div id="recipe-box" class="recipe-display">
-            <div id="rb-title" class="rd-title">Select a City above</div>
-            <div id="rb-text" class="rd-text">Click on a card to see the unique features of that region's Biriyani.</div>
+            <div id="rb-title" class="rd-title" data-i18n="rb.title">Select a City above</div>
+            <div id="rb-text" class="rd-text" data-i18n="rb.text">Click on a card to see the unique features of that region's Biriyani.</div>
             <a href="#" id="rb-link" target="_blank" rel="noopener" class="btn-watch" style="display:none;">
-                <i class="ph ph-youtube-logo" aria-hidden="true" style="font-size: 1.2rem;"></i> Watch Chef Samad's Recipe
+                <i class="ph ph-youtube-logo" aria-hidden="true" style="font-size: 1.2rem;"></i> <span data-i18n="rb.watch">Watch Chef Samad's Recipe</span>
+            </a>
+            <a href="#" id="rb-recipe" class="btn-recipe" style="display:none;">
+                <i class="ph ph-book-open" aria-hidden="true"></i> <span data-i18n="rb.read">Read full recipe</span>
             </a>
         </div>
 
-        <h2 class="footer-section-title" style="font-size: 1.2rem; margin-top: 40px; text-align: left; padding-left: 10px; border-left: 3px solid var(--footer-gold);">Learn from the Master</h2>
+        <h2 class="footer-section-title" style="font-size: 1.2rem; margin-top: 40px; text-align: left; padding-left: 10px; border-left: 3px solid var(--footer-gold);" data-i18n="ft.learn">Learn from the Master</h2>
         <div class="video-grid">
             <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=dum+biriyani" target="_blank" rel="noopener" class="video-card">
                 <div class="v-thumb" style="background-image: url('https://img.youtube.com/vi/vVJ4IXJUU20/mqdefault.jpg'); background-size: cover;"></div>
-                <div class="v-title">Perfect Malabar Dum Biriyani Secrets</div>
+                <div class="v-title" data-i18n="ft.v1">Perfect Malabar Dum Biriyani Secrets</div>
                 <div class="v-sub">Abdul Samad Kuttur</div>
             </a>
             <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=beef+biriyani" target="_blank" rel="noopener" class="video-card">
                 <div class="v-thumb" style="background-image: url('https://img.youtube.com/vi/Aqz2jpX12U8/mqdefault.jpg'); background-size: cover;"></div>
-                <div class="v-title">Spicy Beef Biriyani (Kalyana Style)</div>
+                <div class="v-title" data-i18n="ft.v2">Spicy Beef Biriyani (Kalyana Style)</div>
                 <div class="v-sub">Abdul Samad Kuttur</div>
             </a>
             <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=mandi" target="_blank" rel="noopener" class="video-card">
                 <div class="v-thumb" style="background: #333;"></div>
-                <div class="v-title">Mandi & Kabsa Arabian Recipes</div>
+                <div class="v-title" data-i18n="ft.v3">Mandi & Kabsa Arabian Recipes</div>
                 <div class="v-sub">Abdul Samad Kuttur</div>
             </a>
             <a href="https://www.youtube.com/@abdulsamadkuttur/shorts" target="_blank" rel="noopener" class="video-card" style="background: var(--footer-gold); border-color: var(--footer-gold);">
                 <div class="v-thumb" style="background: transparent; color: #000; border: 2px solid #000;">All</div>
-                <div class="v-title" style="color: #000;">View All Shorts & Tips</div>
-                <div class="v-sub" style="color: #333;">Official Channel</div>
+                <div class="v-title" style="color: #000;" data-i18n="ft.v4">View All Shorts &amp; Tips</div>
+                <div class="v-sub" style="color: #333;" data-i18n="ft.official">Official Channel</div>
             </a>
         </div>
 
         <div class="keyword-box">
-            <h3 class="kb-title">Delivering Across Kerala</h3>
+            <h3 class="kb-title" data-i18n="ft.deliver">Delivering Across Kerala</h3>
             <div class="city-grid">
                 <span class="city-tag">Kochi</span>
                 <span class="city-tag">Thiruvananthapuram</span>
@@ -843,7 +1010,7 @@
 
         <div class="footer-bottom">
             <span class="f-logo">Samad Masala</span>
-            <p class="f-desc">Bringing the authentic taste of 100+ Malabar kitchens to your home. No chemicals, just pure tradition.</p>
+            <p class="f-desc" data-i18n="ft.desc">Bringing the authentic taste of 100+ Malabar kitchens to your home. No chemicals, just pure tradition.</p>
 
             <div class="aiingo-credit">
                 <span>Designed & Developed by</span>
@@ -857,29 +1024,29 @@
     <nav id="nav-bottom" aria-label="Mobile navigation">
         <button class="nav-link active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
             <div class="nav-icon"><i class="ph ph-house-fill" aria-hidden="true"></i></div>
-            <span>Home</span>
+            <span data-i18n="nav.home">Home</span>
         </button>
         <button class="nav-link" onclick="document.getElementById('product-container').scrollIntoView({behavior:'smooth'})">
             <div class="nav-icon"><i class="ph ph-storefront" aria-hidden="true"></i></div>
-            <span>Shop</span>
+            <span data-i18n="nav.shop">Shop</span>
         </button>
         <button class="nav-link" onclick="openModal()">
             <div class="nav-icon">
                 <i class="ph ph-shopping-cart" aria-hidden="true"></i>
                 <div class="badge-notification" id="nav-badge">0</div>
             </div>
-            <span>Cart</span>
+            <span data-i18n="nav.cart">Cart</span>
         </button>
         <a class="nav-link" href="https://wa.me/918547819465?text=Hi%20Samad%20Masala%2C%20I%20have%20a%20question" target="_blank" rel="noopener">
             <div class="nav-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></div>
-            <span>Help</span>
+            <span data-i18n="nav.help">Help</span>
         </a>
     </nav>
 
     <button id="checkout-float" onclick="openModal()">
         <div style="display: flex; flex-direction: column; text-align: left;">
-            <span style="font-family: var(--font-royal); letter-spacing: 0.5px;"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Checkout</span>
-            <span style="font-size: 0.7rem; opacity: 0.9; font-weight: 400;">+ ₹50 Shipping</span>
+            <span style="font-family: var(--font-royal); letter-spacing: 0.5px;"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> <span data-i18n="fl.checkout">Checkout</span></span>
+            <span style="font-size: 0.7rem; opacity: 0.9; font-weight: 400;" data-i18n="fl.ship">+ ₹50 Shipping</span>
         </div>
         <span id="float-total" style="font-family: var(--font-royal); font-size: 1.2rem;">₹0</span>
     </button>
@@ -889,35 +1056,184 @@
     <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div id="modal-box">
             <button type="button" class="btn-close" onclick="closeModal()" aria-label="Close">&times;</button>
-            <h3 id="modal-title" style="margin-bottom: 20px; text-align: center;">Your Order</h3>
+            <h3 id="modal-title" style="margin-bottom: 20px; text-align: center;" data-i18n="m.title">Your Order</h3>
 
             <div id="modal-cart-section"></div>
 
-            <h4 style="margin-bottom: 10px; font-size: 0.9rem; color: #666; text-transform: uppercase; letter-spacing: 1px;">Shipping Details</h4>
+            <h4 style="margin-bottom: 10px; font-size: 0.9rem; color: #666; text-transform: uppercase; letter-spacing: 1px;" data-i18n="m.ship">Shipping Details</h4>
 
-            <div class="input-wrapper"><input type="text" id="cust-name" class="input-text" placeholder="Full Name" aria-label="Full name" autocomplete="name"></div>
-            <div class="input-wrapper"><input type="tel" id="cust-phone" class="input-text" placeholder="WhatsApp Number" aria-label="WhatsApp number" autocomplete="tel" inputmode="tel"></div>
-            <div class="input-wrapper"><textarea id="cust-address" class="input-text" rows="2" placeholder="Full Address with Pincode" aria-label="Full address with pincode" autocomplete="street-address"></textarea></div>
+            <div class="input-wrapper"><input type="text" id="cust-name" class="input-text" placeholder="Full Name" data-i18n-ph="m.name" aria-label="Full name" autocomplete="name"></div>
+            <div class="input-wrapper"><input type="tel" id="cust-phone" class="input-text" placeholder="WhatsApp Number" data-i18n-ph="m.phone" aria-label="WhatsApp number" autocomplete="tel" inputmode="tel"></div>
+            <div class="input-wrapper"><textarea id="cust-address" class="input-text" rows="2" placeholder="Full Address with Pincode" data-i18n-ph="m.addr" aria-label="Full address with pincode" autocomplete="street-address"></textarea></div>
 
             <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; margin: 15px 0;">
                 <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;">
-                    <span>Subtotal:</span> <span id="modal-item-total">₹0</span>
+                    <span data-i18n="m.sub">Subtotal:</span> <span id="modal-item-total">₹0</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 10px;">
-                    <span>Shipping:</span> <span>₹50</span>
+                    <span data-i18n="m.shipping">Shipping:</span> <span>₹50</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; border-top: 1px solid #ddd; padding-top: 10px; font-family: var(--font-royal);">
-                    <span>Total:</span> <span id="modal-grand-total">₹0</span>
+                    <span data-i18n="m.total">Total:</span> <span id="modal-grand-total">₹0</span>
                 </div>
             </div>
 
             <button class="btn-confirm" onclick="sendWhatsApp()">
-                <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> CONFIRM ORDER
+                <i class="ph ph-whatsapp-logo" aria-hidden="true"></i> <span data-i18n="m.confirm">CONFIRM ORDER</span>
             </button>
         </div>
     </div>
 
 <script>
+    // =====================================================================
+    // TRANSLATIONS (English is read from the page; Malayalam lives here)
+    // Please have a native speaker review the Malayalam text before launch.
+    // =====================================================================
+    const ML = {
+        'hero.royal': 'രാജകീയ',
+        'hero.sub': 'ഷെഫ് അംഗീകരിച്ചത്. 100% പ്രകൃതിദത്തം.',
+        'trust.research': 'ഗവേഷണം',
+        'trust.natural': 'പ്രകൃതിദത്തം',
+        'trust.support': 'സഹായം',
+        'trust.ship': 'വേഗത്തിൽ ഡെലിവറി',
+        'shop.title': 'റോയൽ കളക്ഷൻ',
+        'p1.badge': 'ബെസ്റ്റ് സെല്ലർ',
+        'p2.badge': 'പ്രീമിയം',
+        'p1.title': 'സമദ് ബിരിയാണി മസാല',
+        'p2.title': 'റോയൽ അറബിക് മസാല',
+        'p1.sub': 'റെസ്റ്റോറന്റ് സ്റ്റൈൽ മലബാർ ബിരിയാണി',
+        'p2.sub': 'മന്തിക്കും കബ്സയ്ക്കും',
+        'p.orders': 'ഓർഡറുകൾ',
+        'p.watch': 'ഉണ്ടാക്കുന്ന വിധം കാണുക',
+        'pl.title': 'മസാല പ്ലാനർ',
+        'pl.intro': 'എന്താണ് പാചകം ചെയ്യുന്നതെന്ന് പറയൂ. ആവശ്യമായ മസാലയും ഇറച്ചിയും അരിയും ഞങ്ങൾ കണക്കാക്കാം.',
+        'pl.dish': 'എന്താണ് പാചകം ചെയ്യുന്നത്?',
+        'pl.d.chicken_biriyani': 'ചിക്കൻ ബിരിയാണി',
+        'pl.d.beef_biriyani': 'ബീഫ് / മട്ടൺ ബിരിയാണി',
+        'pl.d.chicken_mandi': 'ചിക്കൻ മന്തി / കബ്സ',
+        'pl.people': 'എത്ര പേർക്ക്?',
+        'pl.masala': 'മസാല',
+        'pl.meat': 'ഇറച്ചി',
+        'pl.rice': 'അരി',
+        'pl.note': 'വീട്ടിലെ പാചകത്തിനുള്ള ഏകദേശ അളവുകൾ. രുചിക്കനുസരിച്ച് മസാല കൂട്ടുകയോ കുറയ്ക്കുകയോ ചെയ്യാം.',
+        'cs.title': 'റെസ്റ്റോറന്റ് രുചി എങ്ങനെ കിട്ടും?',
+        'cs.sub': 'ഞങ്ങളുടെ 3-ഘട്ട മാജിക് രീതി ഉപയോഗിക്കൂ',
+        'cs.s1': 'ഇറച്ചിയിൽ മസാല പുരട്ടുക',
+        'cs.s2': 'അരി 70% വേവിക്കുക',
+        'cs.s3': '20 മിനിറ്റ് ദം ഇടുക',
+        'rc.title': 'സമദ് മസാല റെസിപ്പികൾ',
+        'rc.r1': 'തലശ്ശേരി ചിക്കൻ ബിരിയാണി',
+        'rc.r1s': 'ജീരകശാല അരി · 5–6 പേർക്ക് · 1 മണിക്കൂർ 45 മിനിറ്റ്',
+        'rc.r2': 'മലബാർ ബീഫ് ബിരിയാണി',
+        'rc.r2s': 'കല്യാണ സ്റ്റൈൽ · 5–6 പേർക്ക് · 2 മണിക്കൂർ 15 മിനിറ്റ്',
+        'rc.r3': 'വീട്ടിൽ ചിക്കൻ മന്തി',
+        'rc.r3s': 'ഓവൻ വേണ്ട · 4 പേർക്ക് · 1 മണിക്കൂർ 30 മിനിറ്റ് + മാരിനേഷൻ',
+        'rc.cta': 'റെസിപ്പി കാണുക (English) →',
+        'ft.styles': 'കേരള ബിരിയാണി സ്റ്റൈലുകൾ',
+        'ft.tap': 'രഹസ്യവും വീഡിയോയും കാണാൻ ഒരു കാർഡ് ടാപ്പ് ചെയ്യൂ',
+        'city.thalassery': 'തലശ്ശേരി', 'style.thalassery': 'മലബാർ ദം',
+        'city.kozhikode': 'കോഴിക്കോട്', 'style.kozhikode': 'സ്പൈസി ദം',
+        'city.palakkad': 'പാലക്കാട്', 'style.palakkad': 'റാവുത്തർ സ്റ്റൈൽ',
+        'city.malappuram': 'മലപ്പുറം', 'style.malappuram': 'കല്യാണ സ്റ്റൈൽ',
+        'city.kochi': 'കൊച്ചി', 'style.kochi': 'കയീസ് സ്റ്റൈൽ',
+        'city.alappuzha': 'ആലപ്പുഴ', 'style.alappuzha': 'കുട്ടനാടൻ',
+        'city.travancore': 'തിരുവിതാംകൂർ', 'style.travancore': 'തെക്കൻ സ്റ്റൈൽ',
+        'rb.title': 'മുകളിൽ ഒരു സ്ഥലം തിരഞ്ഞെടുക്കൂ',
+        'rb.text': 'ഓരോ പ്രദേശത്തെയും ബിരിയാണിയുടെ പ്രത്യേകതകൾ കാണാൻ ഒരു കാർഡിൽ ടാപ്പ് ചെയ്യൂ.',
+        'rb.watch': 'ഷെഫ് സമദിന്റെ റെസിപ്പി കാണുക',
+        'rb.read': 'മുഴുവൻ റെസിപ്പി വായിക്കുക',
+        'ft.learn': 'മാസ്റ്ററിൽ നിന്ന് പഠിക്കൂ',
+        'ft.v1': 'പെർഫെക്റ്റ് മലബാർ ദം ബിരിയാണി രഹസ്യങ്ങൾ',
+        'ft.v2': 'സ്പൈസി ബീഫ് ബിരിയാണി (കല്യാണ സ്റ്റൈൽ)',
+        'ft.v3': 'മന്തി & കബ്സ അറേബ്യൻ റെസിപ്പികൾ',
+        'ft.v4': 'എല്ലാ ഷോർട്ട്സും ടിപ്സും കാണുക',
+        'ft.official': 'ഔദ്യോഗിക ചാനൽ',
+        'ft.deliver': 'കേരളത്തിലുടനീളം ഡെലിവറി',
+        'ft.desc': '100+ മലബാർ അടുക്കളകളുടെ തനത് രുചി നിങ്ങളുടെ വീട്ടിലേക്ക്. രാസവസ്തുക്കളില്ല, ശുദ്ധമായ പാരമ്പര്യം മാത്രം.',
+        'nav.home': 'ഹോം',
+        'nav.shop': 'ഷോപ്പ്',
+        'nav.cart': 'കാർട്ട്',
+        'nav.help': 'സഹായം',
+        'fl.checkout': 'ചെക്ക്ഔട്ട്',
+        'fl.ship': '+ ₹50 ഷിപ്പിംഗ്',
+        'm.title': 'നിങ്ങളുടെ ഓർഡർ',
+        'm.ship': 'ഡെലിവറി വിവരങ്ങൾ',
+        'm.name': 'മുഴുവൻ പേര്',
+        'm.phone': 'വാട്സ്ആപ്പ് നമ്പർ',
+        'm.addr': 'പിൻകോഡ് സഹിതം മുഴുവൻ വിലാസം',
+        'm.sub': 'ഉൽപ്പന്ന തുക:',
+        'm.shipping': 'ഷിപ്പിംഗ്:',
+        'm.total': 'ആകെ:',
+        'm.confirm': 'ഓർഡർ സ്ഥിരീകരിക്കുക'
+    };
+
+    // Strings used only from JavaScript.
+    const STR = {
+        en: {
+            'meta.title': 'Samad Masala | Authentic Kerala Biriyani & Arabic Masala Online',
+            'meta.desc': 'Shop Samad Masala online for restaurant-style Malabar Biriyani Masala and Royal Arabic Masala (Mandi & Kabsa). 100% natural spices, chef approved, delivered across Kerala.',
+            'lang.switch': 'മലയാളം',
+            'lang.aria': 'മലയാളത്തിലേക്ക് മാറുക (Switch to Malayalam)',
+            'words': ['Kerala Taste', "Chef's Choice", 'Premium Quality'],
+            'p1.name': 'Biriyani Masala',
+            'p2.name': 'Arabic Masala',
+            'add': 'ADD TO CART',
+            'added': 'ADDED',
+            'toast.added': 'Added {name} ({weight}) to cart ✓',
+            'toast.addedMany': 'Added {items} to cart ✓',
+            'toast.view': 'View cart',
+            'toast.empty': 'Your cart is empty!',
+            'toast.fill': 'Please fill all shipping details',
+            'wish.added': 'Added {name} to wishlist',
+            'wish.removed': 'Removed {name} from wishlist',
+            'wish.empty': 'Your wishlist is empty',
+            'wish.list': 'Wishlist: ',
+            'pl.rec': 'Recommended: <strong>{packs}</strong> of {product} · ₹{price}',
+            'pl.add': 'ADD {packs} TO CART',
+            'rb.style': '{city} Style Biriyani'
+        },
+        ml: {
+            'meta.title': 'സമദ് മസാല | തനത് കേരള ബിരിയാണി & അറബിക് മസാല ഓൺലൈനിൽ',
+            'meta.desc': 'റെസ്റ്റോറന്റ് സ്റ്റൈൽ മലബാർ ബിരിയാണി മസാലയും റോയൽ അറബിക് മസാലയും (മന്തി & കബ്സ) ഓൺലൈനിൽ വാങ്ങൂ. 100% പ്രകൃതിദത്തം, കേരളത്തിലുടനീളം ഡെലിവറി.',
+            'lang.switch': 'English',
+            'lang.aria': 'Switch to English',
+            'words': ['കേരള രുചി', 'ഷെഫിന്റെ ചോയ്സ്', 'പ്രീമിയം ഗുണമേന്മ'],
+            'p1.name': 'ബിരിയാണി മസാല',
+            'p2.name': 'അറബിക് മസാല',
+            'add': 'കാർട്ടിൽ ചേർക്കുക',
+            'added': 'ചേർത്തു',
+            'toast.added': '{name} ({weight}) കാർട്ടിൽ ചേർത്തു ✓',
+            'toast.addedMany': '{items} കാർട്ടിൽ ചേർത്തു ✓',
+            'toast.view': 'കാർട്ട് കാണുക',
+            'toast.empty': 'നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്!',
+            'toast.fill': 'ദയവായി എല്ലാ ഡെലിവറി വിവരങ്ങളും പൂരിപ്പിക്കുക',
+            'wish.added': '{name} വിഷ്‌ലിസ്റ്റിൽ ചേർത്തു',
+            'wish.removed': '{name} വിഷ്‌ലിസ്റ്റിൽ നിന്ന് നീക്കി',
+            'wish.empty': 'നിങ്ങളുടെ വിഷ്‌ലിസ്റ്റ് ശൂന്യമാണ്',
+            'wish.list': 'വിഷ്‌ലിസ്റ്റ്: ',
+            'pl.rec': 'നിർദ്ദേശം: {product} <strong>{packs}</strong> · ₹{price}',
+            'pl.add': '{packs} കാർട്ടിൽ ചേർക്കുക',
+            'rb.style': '{city} സ്റ്റൈൽ ബിരിയാണി'
+        }
+    };
+
+    let lang = 'en';
+
+    function t(key, vars) {
+        let str = (STR[lang] && STR[lang][key] !== undefined) ? STR[lang][key] : STR.en[key];
+        if (str === undefined) return key;
+        if (vars && typeof str === 'string') {
+            Object.keys(vars).forEach(k => { str = str.split('{' + k + '}').join(vars[k]); });
+        }
+        return str;
+    }
+
+    function productName(pid) { return t(pid + '.name'); }
+
+    function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     // --- SLIDER LOGIC ---
     let slideIndex = 0;
     const slides = document.querySelectorAll('.hero-slide');
@@ -928,18 +1244,18 @@
     }, 3500);
 
     // --- ROTATING TEXT ---
-    const words = ["Kerala Taste", "Chef's Choice", "Premium Quality"];
     let wordIndex = 0;
     setInterval(() => {
-        const el = document.getElementById('text-rotator');
+        const words = t('words');
         wordIndex = (wordIndex + 1) % words.length;
-        el.innerText = words[wordIndex];
+        document.getElementById('text-rotator').innerText = words[wordIndex];
     }, 2500);
 
     // --- STORAGE KEYS ---
     const CART_KEY = 'samad_cart';
     const CUSTOMER_KEY = 'samad_customer';
     const WISHLIST_KEY = 'samad_wishlist';
+    const LANG_KEY = 'samad_lang';
 
     // --- TOAST ---
     function showToast(message, actionLabel, onAction) {
@@ -967,18 +1283,25 @@
         }, actionLabel ? 3500 : 2500);
     }
 
-    // --- ANALYTICS (GA4 ecommerce) ---
+    // --- PRODUCTS & PRICES ---
     const PRODUCTS = {
-        p1: { item_id: 'samad-biriyani-masala', item_name: 'Samad Biriyani Masala', item_category: 'Masala' },
-        p2: { item_id: 'royal-arabic-masala', item_name: 'Royal Arabic Masala', item_category: 'Masala' }
+        p1: { item_id: 'samad-biriyani-masala', item_name: 'Samad Biriyani Masala', item_category: 'Masala', cartName: 'Biriyani Masala' },
+        p2: { item_id: 'royal-arabic-masala', item_name: 'Royal Arabic Masala', item_category: 'Masala', cartName: 'Arabic Masala' }
     };
 
+    const PRICES = {
+        p1: { '100g': 150, '200g': 300, '1kg': 1350 },
+        p2: { '100g': 150, '200g': 300, '1kg': 1350 }
+    };
+
+    // --- ANALYTICS (GA4 ecommerce) ---
     function track(event, params) {
         if (typeof gtag === 'function') gtag('event', event, params);
     }
 
     function gaItem(pid, weight, price, qty) {
-        return { ...PRODUCTS[pid], item_brand: 'Samad Masala', item_variant: weight, price: price, quantity: qty };
+        const { cartName, ...p } = PRODUCTS[pid];
+        return { ...p, item_brand: 'Samad Masala', item_variant: weight, price: price, quantity: qty };
     }
 
     function cartItemsForGA() {
@@ -1011,46 +1334,48 @@
         currentSel[pid] = { price: newPrice, weight: weight };
     }
 
-    function addItem(name, pid, btn) {
-        const selected = currentSel[pid];
-        const uniqueId = `${pid}-${selected.weight}`;
-
+    // Adds a pack to the cart without any UI feedback. Returns false for unknown packs.
+    function addVariant(pid, weight, qty) {
+        const price = PRICES[pid] && PRICES[pid][weight];
+        if (!price || !(qty > 0)) return false;
+        const uniqueId = `${pid}-${weight}`;
         const existingItem = cart.find(item => item.id === uniqueId);
-
         if (existingItem) {
-            existingItem.qty += 1;
+            existingItem.qty += qty;
         } else {
-            cart.push({
-                id: uniqueId,
-                name: name,
-                price: selected.price,
-                weight: selected.weight,
-                qty: 1
-            });
+            cart.push({ id: uniqueId, name: PRODUCTS[pid].cartName, price: price, weight: weight, qty: qty });
         }
+        track('add_to_cart', { currency: 'INR', value: price * qty, items: [gaItem(pid, weight, price, qty)] });
+        return true;
+    }
 
-        updateCartUI();
-
-        track('add_to_cart', { currency: 'INR', value: selected.price, items: [gaItem(pid, selected.weight, selected.price, 1)] });
-
-        showToast(`Added ${name} (${selected.weight}) to cart ✓`, 'View cart', openModal);
-
+    function bumpCartBadges() {
         ['nav-badge', 'header-cart-badge'].forEach(id => {
             const badge = document.getElementById(id);
             badge.classList.remove('bump');
             void badge.offsetWidth;
             badge.classList.add('bump');
         });
+    }
 
-        if (btn) {
-            btn.classList.add('added');
-            btn.innerHTML = 'ADDED <i class="ph ph-check-circle" aria-hidden="true"></i>';
-            clearTimeout(btn._resetTimer);
-            btn._resetTimer = setTimeout(() => {
-                btn.classList.remove('added');
-                btn.innerHTML = 'ADD TO CART <i class="ph ph-plus-circle" aria-hidden="true"></i>';
-            }, 1500);
-        }
+    function flashAdded(btn, labelEl, restoreText) {
+        if (!btn) return;
+        btn.classList.add('added');
+        labelEl.innerText = t('added');
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
+            btn.classList.remove('added');
+            labelEl.innerText = restoreText();
+        }, 1500);
+    }
+
+    function addItem(name, pid, btn) {
+        const selected = currentSel[pid];
+        addVariant(pid, selected.weight, 1);
+        updateCartUI();
+        showToast(t('toast.added', { name: productName(pid), weight: selected.weight }), t('toast.view'), openModal);
+        bumpCartBadges();
+        if (btn) flashAdded(btn, btn.querySelector('.btn-add-label'), () => t('add'));
     }
 
     function updateCartUI() {
@@ -1064,19 +1389,20 @@
         document.getElementById('header-cart-badge').innerText = totalQty;
         document.getElementById('header-cart-badge').classList.toggle('active', totalQty > 0);
 
-        const subTotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+        const subTotal = cartSubtotal();
         const total = subTotal + courierCharge;
 
         document.getElementById('float-total').innerText = '₹' + total;
         document.getElementById('modal-item-total').innerText = '₹' + subTotal;
         document.getElementById('modal-grand-total').innerText = '₹' + total;
 
-        const floatBtn = document.getElementById('checkout-float');
-        floatBtn.classList.toggle('visible', totalQty > 0);
+        document.getElementById('checkout-float').classList.toggle('visible', totalQty > 0);
     }
 
+    let lastFocused = null;
+
     function openModal() {
-        if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+        if (cart.length === 0) { showToast(t('toast.empty')); return; }
         renderCartList();
         prefillCustomerDetails();
         lastFocused = document.activeElement;
@@ -1094,8 +1420,6 @@
             track('begin_checkout', { currency: 'INR', value: cartSubtotal(), items: cartItemsForGA() });
         });
     });
-
-    let lastFocused = null;
 
     function closeModal() {
         document.getElementById('modal-overlay').style.display = 'none';
@@ -1127,17 +1451,18 @@
         container.innerHTML = '';
 
         cart.forEach(item => {
+            const name = escapeHtml(productName(item.id.split('-')[0]));
             const row = document.createElement('div');
             row.className = 'cart-item-row';
             row.innerHTML = `
                 <div class="item-details">
-                    <h5>${item.name}</h5>
+                    <h5>${name}</h5>
                     <p>${item.weight} | ₹${item.price}</p>
                 </div>
                 <div class="qty-control">
-                    <button class="qty-btn" aria-label="Decrease quantity of ${item.name} ${item.weight}" onclick="updateItemQty('${item.id}', -1)">-</button>
+                    <button class="qty-btn" aria-label="Decrease quantity of ${name} ${item.weight}" onclick="updateItemQty('${item.id}', -1)">-</button>
                     <span class="qty-val">${item.qty}</span>
-                    <button class="qty-btn" aria-label="Increase quantity of ${item.name} ${item.weight}" onclick="updateItemQty('${item.id}', 1)">+</button>
+                    <button class="qty-btn" aria-label="Increase quantity of ${name} ${item.weight}" onclick="updateItemQty('${item.id}', 1)">+</button>
                 </div>
             `;
             container.appendChild(row);
@@ -1175,13 +1500,14 @@
         const phone = document.getElementById('cust-phone').value;
         const address = document.getElementById('cust-address').value;
 
-        if (!name || !phone || !address) { showToast('Please fill all shipping details'); return; }
+        if (!name || !phone || !address) { showToast(t('toast.fill')); return; }
 
         localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ name, phone, address }));
 
         const orderId = 'SM' + Date.now().toString().slice(-6);
         const orderDate = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
+        // The order message stays in English so the shop can process every order the same way.
         const lines = [
             '*NEW ORDER - SAMAD MASALA*',
             `Order ID: ${orderId}`,
@@ -1208,7 +1534,7 @@
             `Shipping: ₹${courierCharge}`,
             `*GRAND TOTAL: ₹${total}*`,
             '------------------------',
-            'Please send payment QR code.'
+            lang === 'ml' ? 'Please send payment QR code. (Customer prefers Malayalam)' : 'Please send payment QR code.'
         );
 
         // Order is sent to WhatsApp, payment is confirmed later, so log it as a lead (not a purchase).
@@ -1236,20 +1562,20 @@
             wishlist.splice(idx, 1);
             btn.classList.remove('active');
             icon.className = 'ph ph-heart';
-            showToast(`Removed ${name} from wishlist`);
+            showToast(t('wish.removed', { name: productName(pid) }));
         } else {
             wishlist.push({ id: pid, name: name });
             btn.classList.add('active');
             icon.className = 'ph ph-heart-fill';
-            showToast(`Added ${name} to wishlist`);
+            showToast(t('wish.added', { name: productName(pid) }));
         }
 
         saveWishlist();
     }
 
     function openWishlist() {
-        if (wishlist.length === 0) { showToast('Your wishlist is empty'); return; }
-        showToast('Wishlist: ' + wishlist.map(item => item.name).join(', '));
+        if (wishlist.length === 0) { showToast(t('wish.empty')); return; }
+        showToast(t('wish.list') + wishlist.map(item => productName(item.id)).join(', '));
     }
 
     function restoreWishlistUI() {
@@ -1262,33 +1588,264 @@
         saveWishlist();
     }
 
-    restoreWishlistUI();
-    updateCartUI();
+    // =====================================================================
+    // MASALA PLANNER
+    // TODO(owner): confirm these quantities with Chef Samad before launch.
+    //   meatKgPerPerson  - raw meat per person (kg)
+    //   riceKgPerPerson  - uncooked rice per person (kg)
+    //   masalaGPerKgMeat - grams of masala per kg of meat
+    // The recipe pages (tools/build_recipes.py) use the same masala amounts.
+    // =====================================================================
+    const PLANNER_DISHES = {
+        chicken_biriyani: { pid: 'p1', meatKgPerPerson: 0.2, riceKgPerPerson: 0.2, masalaGPerKgMeat: 25 },
+        beef_biriyani:    { pid: 'p1', meatKgPerPerson: 0.2, riceKgPerPerson: 0.2, masalaGPerKgMeat: 30 },
+        chicken_mandi:    { pid: 'p2', meatKgPerPerson: 0.3, riceKgPerPerson: 0.15, masalaGPerKgMeat: 20 }
+    };
 
-    track('view_item_list', {
-        item_list_name: 'Royal Collection',
-        items: [gaItem('p1', '100g', 150, 1), gaItem('p2', '100g', 150, 1)]
-    });
+    let plannerPacks = [];
 
-    // --- FOOTER RECIPE REVEAL ---
-    function showRecipe(city, text, query) {
+    // Cheapest combination of packs that covers the grams needed (fewest packs on a tie).
+    function bestPacks(pid, grams) {
+        const prices = PRICES[pid];
+        let best = null;
+        const maxKg = Math.ceil(grams / 1000);
+        for (let kg = 0; kg <= maxKg; kg++) {
+            for (let two = 0; two <= 5; two++) {
+                for (let one = 0; one <= 1; one++) {
+                    const total = kg * 1000 + two * 200 + one * 100;
+                    if (total < grams || total === 0) continue;
+                    const price = kg * prices['1kg'] + two * prices['200g'] + one * prices['100g'];
+                    const count = kg + two + one;
+                    if (!best || price < best.price || (price === best.price && count < best.count)) {
+                        best = { price, count, packs: [['1kg', kg], ['200g', two], ['100g', one]].filter(p => p[1] > 0) };
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    function formatKg(kg) {
+        return kg < 1 ? Math.round(kg * 1000 / 50) * 50 + ' g' : (Math.round(kg * 10) / 10) + ' kg';
+    }
+
+    function packsLabel(packs) {
+        return packs.map(([w, n]) => `${n} × ${w}`).join(' + ');
+    }
+
+    function stepPeople(delta) {
+        const input = document.getElementById('pl-people');
+        input.value = Math.min(500, Math.max(1, (parseInt(input.value, 10) || 0) + delta));
+        renderPlanner();
+    }
+
+    function renderPlanner() {
+        const dish = PLANNER_DISHES[document.getElementById('pl-dish').value];
+        const people = Math.min(500, Math.max(1, parseInt(document.getElementById('pl-people').value, 10) || 1));
+        const meatKg = people * dish.meatKgPerPerson;
+        const riceKg = people * dish.riceKgPerPerson;
+        const masalaG = Math.max(5, Math.round(meatKg * dish.masalaGPerKgMeat / 5) * 5);
+        const best = bestPacks(dish.pid, masalaG);
+        plannerPacks = best.packs.map(([w, n]) => ({ pid: dish.pid, weight: w, qty: n }));
+
+        document.getElementById('pl-masala').innerText = masalaG + ' g';
+        document.getElementById('pl-meat').innerText = formatKg(meatKg);
+        document.getElementById('pl-rice').innerText = formatKg(riceKg);
+        document.getElementById('pl-rec').innerHTML = t('pl.rec', {
+            packs: packsLabel(best.packs),
+            product: escapeHtml(productName(dish.pid)),
+            price: best.price
+        });
+        const addBtn = document.getElementById('pl-add');
+        if (!addBtn.classList.contains('added')) {
+            document.getElementById('pl-add-label').innerText = t('pl.add', { packs: packsLabel(best.packs) });
+        }
+    }
+
+    function addPlannerPacks() {
+        if (!plannerPacks.length) return;
+        plannerPacks.forEach(p => addVariant(p.pid, p.weight, p.qty));
+        updateCartUI();
+        const label = plannerPacks.map(p => `${productName(p.pid)} ${p.qty} × ${p.weight}`).join(', ');
+        showToast(t('toast.addedMany', { items: label }), t('toast.view'), openModal);
+        bumpCartBadges();
+        const btn = document.getElementById('pl-add');
+        flashAdded(btn, document.getElementById('pl-add-label'),
+            () => t('pl.add', { packs: packsLabel(plannerPacks.map(p => [p.weight, p.qty])) }));
+    }
+
+    // =====================================================================
+    // BIRIYANI STYLES (footer)
+    // =====================================================================
+    const BIRIYANI_STYLES = {
+            "thalassery": {
+                    "city": "Thalassery",
+                    "en": "The Queen of Biriyanis using Jeerakasala rice. Zero chilli powder, rich in caramelized onions & cashews.",
+                    "ml": "ബിരിയാണികളുടെ റാണി. ജീരകശാല അരി ഉപയോഗിക്കുന്നു. മുളകുപൊടി ഇല്ല; വറുത്ത ഉള്ളിയും കശുവണ്ടിയും ധാരാളം.",
+                    "query": "thalassery+biriyani",
+                    "recipe": "recipes/thalassery-chicken-biriyani.html"
+            },
+            "kozhikode": {
+                    "city": "Kozhikode",
+                    "en": "Light fluffy rice with high-heat green chillies. Served with sweet dates pickle and sulaimani.",
+                    "ml": "മൃദുവായ, ഉതിർന്ന ചോറ്, പച്ചമുളകിന്റെ നല്ല എരിവ്. ഈന്തപ്പഴ അച്ചാറും സുലൈമാനിയും കൂടെ.",
+                    "query": "kozhikode+dum+biriyani"
+            },
+            "palakkad": {
+                    "city": "Palakkad",
+                    "en": "Rawther Style. Often uses Jeerakasala rice but cooked separately and mixed (Podi Dum). High on tomato and ginger.",
+                    "ml": "റാവുത്തർ സ്റ്റൈൽ. ജീരകശാല അരി വെവ്വേറെ വേവിച്ച് മസാലയുമായി കലർത്തുന്നു (പൊടി ദം). തക്കാളിയും ഇഞ്ചിയും കൂടുതൽ.",
+                    "query": "rawther+biriyani"
+            },
+            "malappuram": {
+                    "city": "Malappuram",
+                    "en": "The Wedding Special. Wood-fire cooked for smokiness. Strong fennel (perinjeerakam) aroma with big meat chunks.",
+                    "ml": "കല്യാണ സ്പെഷ്യൽ. വിറകടുപ്പിൽ വേവിക്കുന്നതിനാൽ പുകയുടെ മണം. പെരുഞ്ചീരകത്തിന്റെ ശക്തമായ സുഗന്ധം, വലിയ ഇറച്ചി കഷണങ്ങൾ.",
+                    "query": "malappuram+biriyani",
+                    "recipe": "recipes/malabar-beef-biriyani.html"
+            },
+            "kochi": {
+                    "city": "Kochi",
+                    "en": "A fusion style using Basmati. Richer masala with a tomato-coriander gravy base. Famous Kayees style.",
+                    "ml": "ബസ്മതി അരി ഉപയോഗിക്കുന്ന ഫ്യൂഷൻ സ്റ്റൈൽ. തക്കാളി-മല്ലിയില ഗ്രേവിയോടെ കൂടുതൽ സമൃദ്ധമായ മസാല. പ്രശസ്തമായ കയീസ് സ്റ്റൈൽ.",
+                    "query": "kochi+biriyani"
+            },
+            "alappuzha": {
+                    "city": "Alappuzha",
+                    "en": "Kuttanadan Style. Famous for Beef or Duck roast base mixed with rice. Spicy and peppery.",
+                    "ml": "കുട്ടനാടൻ സ്റ്റൈൽ. ബീഫ് അല്ലെങ്കിൽ താറാവ് റോസ്റ്റ് ചോറുമായി കലർത്തുന്നു. എരിവും കുരുമുളകിന്റെ രുചിയും.",
+                    "query": "kuttanadan+biriyani"
+            },
+            "travancore": {
+                    "city": "Travancore",
+                    "en": "Southern style (TVM). Often served with Pineapple pachadi or Boli. Rich spices, sometimes uses coconut milk.",
+                    "ml": "തെക്കൻ സ്റ്റൈൽ (തിരുവനന്തപുരം). പൈനാപ്പിൾ പച്ചടിയോ ബോളിയോ കൂടെ. സമൃദ്ധമായ മസാല, ചിലപ്പോൾ തേങ്ങാപ്പാലും.",
+                    "query": "trivandrum+biriyani"
+            }
+    };
+
+    let currentStyle = null;
+
+    function showRecipe(key, opts) {
+        const style = BIRIYANI_STYLES[key];
+        if (!style) return;
+        currentStyle = key;
         const box = document.getElementById('recipe-box');
         const title = document.getElementById('rb-title');
         const desc = document.getElementById('rb-text');
         const btn = document.getElementById('rb-link');
+        const recipeBtn = document.getElementById('rb-recipe');
 
-        title.innerText = city + " Style Biriyani";
-        desc.innerText = text;
+        // Content now comes from BIRIYANI_STYLES, not the static translation.
+        title.removeAttribute('data-i18n');
+        desc.removeAttribute('data-i18n');
 
-        btn.href = `https://www.youtube.com/@abdulsamadkuttur/search?query=${query}`;
+        const city = lang === 'ml' ? ML['city.' + key] : style.city;
+        title.innerText = t('rb.style', { city: city });
+        desc.innerText = style[lang] || style.en;
+
+        btn.href = `https://www.youtube.com/@abdulsamadkuttur/search?query=${style.query}`;
         btn.style.display = 'inline-flex';
+        recipeBtn.style.display = style.recipe ? 'inline-flex' : 'none';
+        if (style.recipe) recipeBtn.href = style.recipe;
 
+        if (opts && opts.silent) return;
         box.style.display = 'none';
         box.offsetHeight; /* trigger reflow */
         box.style.display = 'block';
 
         box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    // =====================================================================
+    // LANGUAGE SWITCH
+    // =====================================================================
+    function applyLang(newLang) {
+        lang = newLang === 'ml' ? 'ml' : 'en';
+        document.documentElement.lang = lang;
+        document.body.classList.toggle('lang-ml', lang === 'ml');
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+            const key = el.getAttribute('data-i18n');
+            el.textContent = (lang === 'ml' && ML[key]) ? ML[key] : el.dataset.en;
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+            if (el.dataset.enPh === undefined) el.dataset.enPh = el.placeholder;
+            const key = el.getAttribute('data-i18n-ph');
+            el.placeholder = (lang === 'ml' && ML[key]) ? ML[key] : el.dataset.enPh;
+        });
+        document.querySelectorAll('[data-lang-label]').forEach(el => {
+            el.textContent = t('lang.switch');
+            el.setAttribute('aria-label', t('lang.aria'));
+            el.setAttribute('lang', lang === 'ml' ? 'en' : 'ml');
+        });
+        document.querySelectorAll('.btn-add-label').forEach(el => {
+            if (!el.closest('.btn-add').classList.contains('added')) el.innerText = t('add');
+        });
+
+        wordIndex = 0;
+        document.getElementById('text-rotator').innerText = t('words')[0];
+
+        document.title = t('meta.title');
+        document.querySelector('meta[name="description"]').setAttribute('content', t('meta.desc'));
+        document.getElementById('canonical-link').href = 'https://samadmasala.com/' + (lang === 'ml' ? '?lang=ml' : '');
+
+        renderPlanner();
+        if (currentStyle) showRecipe(currentStyle, { silent: true });
+        if (isModalOpen()) renderCartList();
+
+        localStorage.setItem(LANG_KEY, lang);
+        const url = new URL(window.location.href);
+        if (lang === 'ml') url.searchParams.set('lang', 'ml'); else url.searchParams.delete('lang');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+
+    function toggleLang() {
+        applyLang(lang === 'ml' ? 'en' : 'ml');
+        track('select_language', { language: lang });
+    }
+
+    function initialLang() {
+        const param = new URLSearchParams(window.location.search).get('lang');
+        if (param === 'ml' || param === 'en') return param;
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved) return saved;
+        return (navigator.language || '').toLowerCase().startsWith('ml') ? 'ml' : 'en';
+    }
+
+    // =====================================================================
+    // SHAREABLE "ADD TO CART" LINKS, e.g. /?add=p1:200g or /?add=p1:100g,p2:1kg
+    // Used by the recipe pages; also handy for WhatsApp/Instagram posts.
+    // =====================================================================
+    function handleAddParam() {
+        const url = new URL(window.location.href);
+        const param = url.searchParams.get('add');
+        if (!param) return;
+        const added = [];
+        param.split(',').forEach(part => {
+            const [pid, weight, qtyStr] = part.split(':');
+            const qty = Math.min(20, Math.max(1, parseInt(qtyStr, 10) || 1));
+            if (addVariant(pid, weight, qty)) added.push(`${productName(pid)} ${qty} × ${weight}`);
+        });
+        url.searchParams.delete('add');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+        if (!added.length) return;
+        updateCartUI();
+        showToast(t('toast.addedMany', { items: added.join(', ') }));
+        openModal();
+    }
+
+    // --- INIT ---
+    restoreWishlistUI();
+    updateCartUI();
+    applyLang(initialLang());
+    handleAddParam();
+
+    track('view_item_list', {
+        item_list_name: 'Royal Collection',
+        items: [gaItem('p1', '100g', 150, 1), gaItem('p2', '100g', 150, 1)]
+    });
 </script>
 
 </body>
