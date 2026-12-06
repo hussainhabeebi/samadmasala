@@ -1,6 +1,6 @@
 FROM nginx:alpine
 
-COPY index.html robots.txt sitemap.xml *.jpg *.png /usr/share/nginx/html/
+COPY index.html robots.txt sitemap.xml *.jpg *.png *.webp /usr/share/nginx/html/
 
 EXPOSE 80
 

@@ -29,17 +29,21 @@
     <meta property="og:title" content="Samad Masala | Authentic Kerala Biriyani & Arabic Masala Online">
     <meta property="og:description" content="Restaurant-style Malabar Biriyani Masala and Royal Arabic Masala. 100% natural, chef approved, delivered across Kerala.">
     <meta property="og:url" content="https://samadmasala.com/">
-    <meta property="og:image" content="https://samadmasala.com/SAMAD-MASALA-LOGO-final-pdf.jpg">
+    <meta property="og:image" content="https://samadmasala.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Samad Biriyani Masala and Royal Arabic Masala jars">
     <meta property="og:locale" content="en_IN">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Samad Masala | Authentic Kerala Biriyani & Arabic Masala Online">
     <meta name="twitter:description" content="Restaurant-style Malabar Biriyani Masala and Royal Arabic Masala. 100% natural, chef approved, delivered across Kerala.">
-    <meta name="twitter:image" content="https://samadmasala.com/SAMAD-MASALA-LOGO-final-pdf.jpg">
+    <meta name="twitter:image" content="https://samadmasala.com/og-image.jpg">
 
-    <link rel="icon" href="SAMAD-MASALA-LOGO-final-pdf.jpg" type="image/jpeg">
-    <link rel="apple-touch-icon" href="SAMAD-MASALA-LOGO-final-pdf.jpg">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +114,7 @@
            ============================ */
         :root {
             --color-gold: #D4AF37;
+            --color-gold-text: #8A6A10; /* WCAG AA on white */
             --color-dark: #1A1A1A;
             --color-white: #FFFFFF;
             --color-bg: #FAFAFA;
@@ -193,7 +198,7 @@
             color: var(--icon-color); position: relative; padding: 5px;
             transition: color 0.2s; display: flex; align-items: center; justify-content: center;
         }
-        .icon-btn:hover { color: var(--accent); }
+        .icon-btn:hover { color: var(--color-gold-text); }
         a.icon-btn { text-decoration: none; }
 
         /* ============================
@@ -420,7 +425,7 @@
             background: none; border: none; font-family: inherit; cursor: pointer;
             text-decoration: none;
         }
-        .nav-link.active { color: var(--color-gold); }
+        .nav-link.active { color: var(--color-gold-text); }
         .nav-icon { font-size: 1.6rem; position: relative; margin-bottom: 2px; }
 
         .badge-notification {
@@ -473,7 +478,7 @@
 
         .qty-control { display: flex; align-items: center; gap: 8px; background: #f5f5f5; padding: 4px; border-radius: 8px; }
         .qty-btn {
-            width: 24px; height: 24px; background: white; border-radius: 6px;
+            width: 32px; height: 32px; background: white; border-radius: 6px;
             display: flex; justify-content: center; align-items: center;
             font-size: 0.9rem; color: var(--color-dark); box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
@@ -488,7 +493,9 @@
             padding: 16px; border-radius: 12px; font-weight: 700;
             margin-top: 10px; font-size: 1rem; letter-spacing: 0.5px;
         }
-        .btn-close { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; color: #999; }
+        .btn-close { position: absolute; top: 10px; right: 12px; font-size: 1.8rem; color: #666; width: 44px; height: 44px; line-height: 1; }
+        .btn-close:hover { color: var(--color-dark); }
+        button:focus-visible, a:focus-visible, .input-text:focus-visible { outline: 2px solid var(--color-gold-text); outline-offset: 2px; }
 
         /* ============================
            12. TOAST / BADGES / WISHLIST
@@ -525,7 +532,7 @@
             display: flex; align-items: center; gap: 5px;
             font-size: 0.8rem; color: #666; margin-bottom: 10px;
         }
-        .product-rating .stars { color: var(--color-gold); letter-spacing: 1px; }
+        .product-rating .stars { color: var(--color-gold-text); letter-spacing: 1px; }
 
         .wish-btn {
             position: absolute; top: 15px; right: 15px; z-index: 10;
@@ -542,7 +549,7 @@
             font-size: 0.8rem; color: #666; text-decoration: none;
             margin-bottom: 15px; font-weight: 500;
         }
-        .video-link i { color: var(--color-gold); font-size: 1.1rem; }
+        .video-link i { color: var(--color-gold-text); font-size: 1.1rem; }
         .video-link:hover { color: var(--color-dark); }
 
         /* ============================
@@ -577,9 +584,9 @@
 
     <header class="app-navbar" aria-label="Site header">
         <a href="/" class="logo-wrapper">
-            <img src="SAMAD-MASALA-LOGO-final-pdf.jpg"
+            <img src="logo-88.webp"
                  alt="Samad Masala logo"
-                 class="app-logo">
+                 class="app-logo" width="44" height="44">
             <span class="app-title">Samad Masala</span>
         </a>
 
@@ -634,7 +641,7 @@
                     <i class="ph ph-heart" aria-hidden="true"></i>
                 </button>
                 <div class="img-wrapper">
-                    <img src="Samad-Biriyani-Masala-2.png" alt="Samad Biriyani Masala pack" loading="lazy">
+                    <img src="biriyani-masala-480.webp" alt="Samad Biriyani Masala pack" width="480" height="480" loading="lazy" decoding="async">
                 </div>
 
                 <h3>Samad Biriyani Masala</h3>
@@ -655,9 +662,9 @@
                 </div>
 
                 <div class="weight-selector" role="group" aria-label="Select weight">
-                    <button class="btn-weight active" onclick="changeWeight(this, 'p1', 150, 220, '100g')">100g</button>
-                    <button class="btn-weight" onclick="changeWeight(this, 'p1', 300, 440, '200g')">200g</button>
-                    <button class="btn-weight" onclick="changeWeight(this, 'p1', 1350, 1999, '1kg')">1kg</button>
+                    <button class="btn-weight active" aria-pressed="true" onclick="changeWeight(this, 'p1', 150, 220, '100g')">100g</button>
+                    <button class="btn-weight" aria-pressed="false" onclick="changeWeight(this, 'p1', 300, 440, '200g')">200g</button>
+                    <button class="btn-weight" aria-pressed="false" onclick="changeWeight(this, 'p1', 1350, 1999, '1kg')">1kg</button>
                 </div>
 
                 <button class="btn-add" onclick="addItem('Biriyani Masala', 'p1', this)">
@@ -672,7 +679,7 @@
                     <i class="ph ph-heart" aria-hidden="true"></i>
                 </button>
                 <div class="img-wrapper">
-                    <img src="Samad-arabic-Masala-2.png" alt="Royal Arabic Masala pack" loading="lazy">
+                    <img src="arabic-masala-480.webp" alt="Royal Arabic Masala pack" width="480" height="480" loading="lazy" decoding="async">
                 </div>
 
                 <h3>Royal Arabic Masala</h3>
@@ -693,9 +700,9 @@
                 </div>
 
                 <div class="weight-selector" role="group" aria-label="Select weight">
-                    <button class="btn-weight active" onclick="changeWeight(this, 'p2', 150, 220, '100g')">100g</button>
-                    <button class="btn-weight" onclick="changeWeight(this, 'p2', 300, 440, '200g')">200g</button>
-                    <button class="btn-weight" onclick="changeWeight(this, 'p2', 1350, 1999, '1kg')">1kg</button>
+                    <button class="btn-weight active" aria-pressed="true" onclick="changeWeight(this, 'p2', 150, 220, '100g')">100g</button>
+                    <button class="btn-weight" aria-pressed="false" onclick="changeWeight(this, 'p2', 300, 440, '200g')">200g</button>
+                    <button class="btn-weight" aria-pressed="false" onclick="changeWeight(this, 'p2', 1350, 1999, '1kg')">1kg</button>
                 </div>
 
                 <button class="btn-add" onclick="addItem('Arabic Masala', 'p2', this)">
@@ -879,18 +886,18 @@
 
     <div id="toast-container" aria-live="polite"></div>
 
-    <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Your order">
+    <div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div id="modal-box">
-            <span class="btn-close" onclick="closeModal()" role="button" aria-label="Close">&times;</span>
-            <h3 style="margin-bottom: 20px; text-align: center;">Your Order</h3>
+            <button type="button" class="btn-close" onclick="closeModal()" aria-label="Close">&times;</button>
+            <h3 id="modal-title" style="margin-bottom: 20px; text-align: center;">Your Order</h3>
 
             <div id="modal-cart-section"></div>
 
             <h4 style="margin-bottom: 10px; font-size: 0.9rem; color: #666; text-transform: uppercase; letter-spacing: 1px;">Shipping Details</h4>
 
-            <div class="input-wrapper"><input type="text" id="cust-name" class="input-text" placeholder="Full Name"></div>
-            <div class="input-wrapper"><input type="tel" id="cust-phone" class="input-text" placeholder="WhatsApp Number"></div>
-            <div class="input-wrapper"><textarea id="cust-address" class="input-text" rows="2" placeholder="Full Address with Pincode"></textarea></div>
+            <div class="input-wrapper"><input type="text" id="cust-name" class="input-text" placeholder="Full Name" aria-label="Full name" autocomplete="name"></div>
+            <div class="input-wrapper"><input type="tel" id="cust-phone" class="input-text" placeholder="WhatsApp Number" aria-label="WhatsApp number" autocomplete="tel" inputmode="tel"></div>
+            <div class="input-wrapper"><textarea id="cust-address" class="input-text" rows="2" placeholder="Full Address with Pincode" aria-label="Full address with pincode" autocomplete="street-address"></textarea></div>
 
             <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; margin: 15px 0;">
                 <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px;">
@@ -960,6 +967,28 @@
         }, actionLabel ? 3500 : 2500);
     }
 
+    // --- ANALYTICS (GA4 ecommerce) ---
+    const PRODUCTS = {
+        p1: { item_id: 'samad-biriyani-masala', item_name: 'Samad Biriyani Masala', item_category: 'Masala' },
+        p2: { item_id: 'royal-arabic-masala', item_name: 'Royal Arabic Masala', item_category: 'Masala' }
+    };
+
+    function track(event, params) {
+        if (typeof gtag === 'function') gtag('event', event, params);
+    }
+
+    function gaItem(pid, weight, price, qty) {
+        return { ...PRODUCTS[pid], item_brand: 'Samad Masala', item_variant: weight, price: price, quantity: qty };
+    }
+
+    function cartItemsForGA() {
+        return cart.map(i => gaItem(i.id.split('-')[0], i.weight, i.price, i.qty));
+    }
+
+    function cartSubtotal() {
+        return cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+    }
+
     // --- CART SYSTEM ---
     let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
     const courierCharge = 50;
@@ -971,8 +1000,9 @@
 
     function changeWeight(btn, pid, newPrice, oldPrice, weight) {
         const buttons = btn.parentElement.children;
-        for (let b of buttons) b.classList.remove('active');
+        for (let b of buttons) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); }
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
 
         document.getElementById(`new-price-${pid}`).innerText = '₹' + newPrice;
         document.getElementById(`old-price-${pid}`).innerText = '₹' + oldPrice;
@@ -1000,6 +1030,8 @@
         }
 
         updateCartUI();
+
+        track('add_to_cart', { currency: 'INR', value: selected.price, items: [gaItem(pid, selected.weight, selected.price, 1)] });
 
         showToast(`Added ${name} (${selected.weight}) to cart ✓`, 'View cart', openModal);
 
@@ -1047,12 +1079,48 @@
         if (cart.length === 0) { showToast('Your cart is empty!'); return; }
         renderCartList();
         prefillCustomerDetails();
+        lastFocused = document.activeElement;
         document.getElementById('modal-overlay').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        document.querySelector('#modal-box .btn-close').focus();
+        track('view_cart', { currency: 'INR', value: cartSubtotal(), items: cartItemsForGA() });
     }
+
+    let checkoutTracked = false;
+    ['cust-name', 'cust-phone', 'cust-address'].forEach(id => {
+        document.getElementById(id).addEventListener('focus', () => {
+            if (checkoutTracked) return;
+            checkoutTracked = true;
+            track('begin_checkout', { currency: 'INR', value: cartSubtotal(), items: cartItemsForGA() });
+        });
+    });
+
+    let lastFocused = null;
 
     function closeModal() {
         document.getElementById('modal-overlay').style.display = 'none';
+        document.body.style.overflow = '';
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
     }
+
+    function isModalOpen() {
+        return document.getElementById('modal-overlay').style.display === 'flex';
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', e => {
+        if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (!isModalOpen()) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key === 'Tab') {
+            const focusables = [...document.querySelectorAll('#modal-box button, #modal-box input, #modal-box textarea')];
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    });
 
     function renderCartList() {
         const container = document.getElementById('modal-cart-section');
@@ -1067,9 +1135,9 @@
                     <p>${item.weight} | ₹${item.price}</p>
                 </div>
                 <div class="qty-control">
-                    <button class="qty-btn" onclick="updateItemQty('${item.id}', -1)">-</button>
+                    <button class="qty-btn" aria-label="Decrease quantity of ${item.name} ${item.weight}" onclick="updateItemQty('${item.id}', -1)">-</button>
                     <span class="qty-val">${item.qty}</span>
-                    <button class="qty-btn" onclick="updateItemQty('${item.id}', 1)">+</button>
+                    <button class="qty-btn" aria-label="Increase quantity of ${item.name} ${item.weight}" onclick="updateItemQty('${item.id}', 1)">+</button>
                 </div>
             `;
             container.appendChild(row);
@@ -1143,7 +1211,12 @@
             'Please send payment QR code.'
         );
 
-        window.location.href = 'https://wa.me/918547819465?text=' + encodeURIComponent(lines.join('\n'));
+        // Order is sent to WhatsApp, payment is confirmed later, so log it as a lead (not a purchase).
+        track('generate_lead', { currency: 'INR', value: total, transaction_id: orderId, items: cartItemsForGA() });
+
+        const waUrl = 'https://wa.me/918547819465?text=' + encodeURIComponent(lines.join('\n'));
+        // Give GA a moment to send the event before leaving the page.
+        setTimeout(() => { window.location.href = waUrl; }, 300);
     }
 
     // --- WISHLIST ---
@@ -1191,6 +1264,11 @@
 
     restoreWishlistUI();
     updateCartUI();
+
+    track('view_item_list', {
+        item_list_name: 'Royal Collection',
+        items: [gaItem('p1', '100g', 150, 1), gaItem('p2', '100g', 150, 1)]
+    });
 
     // --- FOOTER RECIPE REVEAL ---
     function showRecipe(city, text, query) {
