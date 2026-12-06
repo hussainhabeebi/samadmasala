@@ -194,6 +194,7 @@
             transition: color 0.2s; display: flex; align-items: center; justify-content: center;
         }
         .icon-btn:hover { color: var(--accent); }
+        a.icon-btn { text-decoration: none; }
 
         /* ============================
            4. HERO SLIDER
@@ -390,9 +391,8 @@
         .city-grid { display: flex; flex-wrap: wrap; gap: 10px; }
         .city-tag {
             font-size: 0.75rem; color: #aaa; background: #1a1a1a; padding: 6px 12px;
-            border-radius: 6px; border: 1px solid #333; text-decoration: none; transition: 0.2s;
+            border-radius: 6px; border: 1px solid #333;
         }
-        .city-tag:hover { color: var(--footer-gold); border-color: var(--footer-gold); }
 
         .footer-bottom { text-align: center; border-top: 1px solid #333; padding-top: 30px; }
         .f-logo {
@@ -418,6 +418,7 @@
             display: flex; flex-direction: column; align-items: center; gap: 4px;
             color: #999; font-size: 0.7rem; font-weight: 500; width: 25%;
             background: none; border: none; font-family: inherit; cursor: pointer;
+            text-decoration: none;
         }
         .nav-link.active { color: var(--color-gold); }
         .nav-icon { font-size: 1.6rem; position: relative; margin-bottom: 2px; }
@@ -506,6 +507,12 @@
             text-align: center;
         }
         .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.has-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; pointer-events: auto; }
+        .toast-action { color: var(--color-gold); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+
+        @keyframes badgeBump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
+        .badge-notification.bump { animation: badgeBump 0.4s ease; }
+        .btn-add.added { background: var(--color-dark); color: var(--color-gold); }
 
         .discount-badge {
             background: #E8F7EE; color: #1B873F;
@@ -545,7 +552,8 @@
             body { background: #f4f4f4; padding-bottom: 0; }
             .container { max-width: 1200px; padding: 0 40px; box-shadow: none; background: transparent; }
 
-            #product-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+            #product-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 900px; margin: 0 auto; }
+            #product-container .section-header { grid-column: 1 / -1; margin-bottom: 0; }
             .product-item { margin-bottom: 0; }
 
             #hero-section { padding: 40px 0; }
@@ -586,9 +594,9 @@
                 <span class="badge-notification" id="header-cart-badge">0</span>
             </button>
 
-            <button class="icon-btn" title="Account" aria-label="Account">
-                <i class="ph ph-user-circle" aria-hidden="true"></i>
-            </button>
+            <a class="icon-btn" title="Chat with us on WhatsApp" aria-label="Chat with us on WhatsApp" href="https://wa.me/918547819465?text=Hi%20Samad%20Masala%2C%20I%20have%20a%20question" target="_blank" rel="noopener">
+                <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+            </a>
         </div>
     </header>
 
@@ -636,7 +644,7 @@
                     <span class="stars">★★★★★</span> 4.8 · 120+ orders
                 </div>
 
-                <a href="https://www.youtube.com/shorts/@abdulsamadkuttur" target="_blank" rel="noopener" class="video-link">
+                <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=biriyani" target="_blank" rel="noopener" class="video-link">
                     <i class="ph ph-play-circle" aria-hidden="true"></i> Watch how it's made
                 </a>
 
@@ -652,7 +660,7 @@
                     <button class="btn-weight" onclick="changeWeight(this, 'p1', 1350, 1999, '1kg')">1kg</button>
                 </div>
 
-                <button class="btn-add" onclick="addItem('Biriyani Masala', 'p1')">
+                <button class="btn-add" onclick="addItem('Biriyani Masala', 'p1', this)">
                     ADD TO CART <i class="ph ph-plus-circle" aria-hidden="true"></i>
                 </button>
             </article>
@@ -674,7 +682,7 @@
                     <span class="stars">★★★★★</span> 4.7 · 85+ orders
                 </div>
 
-                <a href="https://www.youtube.com/results?search_query=abdul+samad+kuttur+mandi" target="_blank" rel="noopener" class="video-link">
+                <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=mandi" target="_blank" rel="noopener" class="video-link">
                     <i class="ph ph-play-circle" aria-hidden="true"></i> Watch how it's made
                 </a>
 
@@ -690,7 +698,7 @@
                     <button class="btn-weight" onclick="changeWeight(this, 'p2', 1350, 1999, '1kg')">1kg</button>
                 </div>
 
-                <button class="btn-add" onclick="addItem('Arabic Masala', 'p2')">
+                <button class="btn-add" onclick="addItem('Arabic Masala', 'p2', this)">
                     ADD TO CART <i class="ph ph-plus-circle" aria-hidden="true"></i>
                 </button>
             </article>
@@ -778,17 +786,17 @@
 
         <h2 class="footer-section-title" style="font-size: 1.2rem; margin-top: 40px; text-align: left; padding-left: 10px; border-left: 3px solid var(--footer-gold);">Learn from the Master</h2>
         <div class="video-grid">
-            <a href="https://www.youtube.com/shorts/@abdulsamadkuttur" target="_blank" rel="noopener" class="video-card">
+            <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=dum+biriyani" target="_blank" rel="noopener" class="video-card">
                 <div class="v-thumb" style="background-image: url('https://img.youtube.com/vi/vVJ4IXJUU20/mqdefault.jpg'); background-size: cover;"></div>
                 <div class="v-title">Perfect Malabar Dum Biriyani Secrets</div>
                 <div class="v-sub">Abdul Samad Kuttur</div>
             </a>
-            <a href="https://www.youtube.com/results?search_query=abdul+samad+kuttur+beef+biriyani" target="_blank" rel="noopener" class="video-card">
+            <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=beef+biriyani" target="_blank" rel="noopener" class="video-card">
                 <div class="v-thumb" style="background-image: url('https://img.youtube.com/vi/Aqz2jpX12U8/mqdefault.jpg'); background-size: cover;"></div>
                 <div class="v-title">Spicy Beef Biriyani (Kalyana Style)</div>
                 <div class="v-sub">Abdul Samad Kuttur</div>
             </a>
-            <a href="https://www.youtube.com/results?search_query=abdul+samad+kuttur+mandi" target="_blank" rel="noopener" class="video-card">
+            <a href="https://www.youtube.com/@abdulsamadkuttur/search?query=mandi" target="_blank" rel="noopener" class="video-card">
                 <div class="v-thumb" style="background: #333;"></div>
                 <div class="v-title">Mandi & Kabsa Arabian Recipes</div>
                 <div class="v-sub">Abdul Samad Kuttur</div>
@@ -801,31 +809,28 @@
         </div>
 
         <div class="keyword-box">
-            <h3 class="kb-title">Delivering To All Major Cities in Kerala</h3>
+            <h3 class="kb-title">Delivering Across Kerala</h3>
             <div class="city-grid">
-                <a href="#" class="city-tag">Kochi</a>
-                <a href="#" class="city-tag">Thiruvananthapuram</a>
-                <a href="#" class="city-tag">Kozhikode</a>
-                <a href="#" class="city-tag">Thrissur</a>
-                <a href="#" class="city-tag">Kollam</a>
-                <a href="#" class="city-tag">Kannur</a>
-                <a href="#" class="city-tag">Alappuzha</a>
-                <a href="#" class="city-tag">Kottayam</a>
-                <a href="#" class="city-tag">Palakkad</a>
-                <a href="#" class="city-tag">Malappuram</a>
-                <a href="#" class="city-tag">Manjeri</a>
-                <a href="#" class="city-tag">Thalassery</a>
-                <a href="#" class="city-tag">Ponnani</a>
-                <a href="#" class="city-tag">Vatakara</a>
-                <a href="#" class="city-tag">Kanhangad</a>
-                <a href="#" class="city-tag">Payyanur</a>
-                <a href="#" class="city-tag">Kasaragod</a>
-                <a href="#" class="city-tag">Tirur</a>
-                <a href="#" class="city-tag">Perinthalmanna</a>
-                <a href="#" class="city-tag">Guruvayur</a>
-                <a href="#" class="city-tag">Best Biriyani Masala Online</a>
-                <a href="#" class="city-tag">Buy Arabic Masala Kerala</a>
-                <a href="#" class="city-tag">Samad Masala Dealers</a>
+                <span class="city-tag">Kochi</span>
+                <span class="city-tag">Thiruvananthapuram</span>
+                <span class="city-tag">Kozhikode</span>
+                <span class="city-tag">Thrissur</span>
+                <span class="city-tag">Kollam</span>
+                <span class="city-tag">Kannur</span>
+                <span class="city-tag">Alappuzha</span>
+                <span class="city-tag">Kottayam</span>
+                <span class="city-tag">Palakkad</span>
+                <span class="city-tag">Malappuram</span>
+                <span class="city-tag">Manjeri</span>
+                <span class="city-tag">Thalassery</span>
+                <span class="city-tag">Ponnani</span>
+                <span class="city-tag">Vatakara</span>
+                <span class="city-tag">Kanhangad</span>
+                <span class="city-tag">Payyanur</span>
+                <span class="city-tag">Kasaragod</span>
+                <span class="city-tag">Tirur</span>
+                <span class="city-tag">Perinthalmanna</span>
+                <span class="city-tag">Guruvayur</span>
             </div>
         </div>
 
@@ -858,10 +863,10 @@
             </div>
             <span>Cart</span>
         </button>
-        <button class="nav-link">
-            <div class="nav-icon"><i class="ph ph-user" aria-hidden="true"></i></div>
-            <span>Profile</span>
-        </button>
+        <a class="nav-link" href="https://wa.me/918547819465?text=Hi%20Samad%20Masala%2C%20I%20have%20a%20question" target="_blank" rel="noopener">
+            <div class="nav-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></div>
+            <span>Help</span>
+        </a>
     </nav>
 
     <button id="checkout-float" onclick="openModal()">
@@ -930,11 +935,21 @@
     const WISHLIST_KEY = 'samad_wishlist';
 
     // --- TOAST ---
-    function showToast(message) {
+    function showToast(message, actionLabel, onAction) {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
         toast.className = 'toast';
-        toast.innerText = message;
+        const text = document.createElement('span');
+        text.innerText = message;
+        toast.appendChild(text);
+        if (actionLabel && onAction) {
+            toast.classList.add('has-action');
+            const action = document.createElement('button');
+            action.className = 'toast-action';
+            action.innerText = actionLabel;
+            action.onclick = () => { toast.remove(); onAction(); };
+            toast.appendChild(action);
+        }
         container.appendChild(toast);
 
         requestAnimationFrame(() => toast.classList.add('show'));
@@ -942,7 +957,7 @@
         setTimeout(() => {
             toast.classList.remove('show');
             setTimeout(() => toast.remove(), 300);
-        }, 2500);
+        }, actionLabel ? 3500 : 2500);
     }
 
     // --- CART SYSTEM ---
@@ -966,7 +981,7 @@
         currentSel[pid] = { price: newPrice, weight: weight };
     }
 
-    function addItem(name, pid) {
+    function addItem(name, pid, btn) {
         const selected = currentSel[pid];
         const uniqueId = `${pid}-${selected.weight}`;
 
@@ -985,6 +1000,25 @@
         }
 
         updateCartUI();
+
+        showToast(`Added ${name} (${selected.weight}) to cart ✓`, 'View cart', openModal);
+
+        ['nav-badge', 'header-cart-badge'].forEach(id => {
+            const badge = document.getElementById(id);
+            badge.classList.remove('bump');
+            void badge.offsetWidth;
+            badge.classList.add('bump');
+        });
+
+        if (btn) {
+            btn.classList.add('added');
+            btn.innerHTML = 'ADDED <i class="ph ph-check-circle" aria-hidden="true"></i>';
+            clearTimeout(btn._resetTimer);
+            btn._resetTimer = setTimeout(() => {
+                btn.classList.remove('added');
+                btn.innerHTML = 'ADD TO CART <i class="ph ph-plus-circle" aria-hidden="true"></i>';
+            }, 1500);
+        }
     }
 
     function updateCartUI() {
@@ -1080,25 +1114,36 @@
         const orderId = 'SM' + Date.now().toString().slice(-6);
         const orderDate = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
-        let msg = `*NEW ORDER - SAMAD MASALA*%0aOrder ID: ${orderId}%0aDate: ${orderDate}%0a------------------------%0a`;
-        msg += `Name: ${name}%0aPhone: ${phone}%0aAddress: ${address}%0a%0a`;
-        msg += `*Order Details:*%0a`;
+        const lines = [
+            '*NEW ORDER - SAMAD MASALA*',
+            `Order ID: ${orderId}`,
+            `Date: ${orderDate}`,
+            '------------------------',
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            `Address: ${address}`,
+            '',
+            '*Order Details:*'
+        ];
 
         let subTotal = 0;
         cart.forEach(item => {
             const itemTotal = item.price * item.qty;
-            msg += `${item.qty} x ${item.name} (${item.weight}) - ₹${itemTotal}%0a`;
+            lines.push(`${item.qty} x ${item.name} (${item.weight}) - ₹${itemTotal}`);
             subTotal += itemTotal;
         });
 
         const total = subTotal + courierCharge;
-        msg += `------------------------%0a`;
-        msg += `Subtotal: ₹${subTotal}%0a`;
-        msg += `Shipping: ₹${courierCharge}%0a`;
-        msg += `*GRAND TOTAL: ₹${total}*%0a`;
-        msg += `------------------------%0aPlease send payment QR code.`;
+        lines.push(
+            '------------------------',
+            `Subtotal: ₹${subTotal}`,
+            `Shipping: ₹${courierCharge}`,
+            `*GRAND TOTAL: ₹${total}*`,
+            '------------------------',
+            'Please send payment QR code.'
+        );
 
-        window.location.href = `https://wa.me/918547819465?text=${msg}`;
+        window.location.href = 'https://wa.me/918547819465?text=' + encodeURIComponent(lines.join('\n'));
     }
 
     // --- WISHLIST ---
@@ -1157,7 +1202,7 @@
         title.innerText = city + " Style Biriyani";
         desc.innerText = text;
 
-        btn.href = `https://www.youtube.com/results?search_query=abdul+samad+kuttur+${query}`;
+        btn.href = `https://www.youtube.com/@abdulsamadkuttur/search?query=${query}`;
         btn.style.display = 'inline-flex';
 
         box.style.display = 'none';
