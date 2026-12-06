@@ -637,6 +637,88 @@
         }
 
         /* ============================
+           17. SPICE STORY (scroll animation, GSAP)
+           Static layout below is the no-JS / reduced-motion version;
+           .is-animated is added once GSAP is ready.
+           ============================ */
+        .spice-story { padding: 0 15px 25px; }
+        .story-stage {
+            position: relative; overflow: hidden;
+            height: 78vh; height: 78svh; min-height: 480px; max-height: 720px;
+            border-radius: var(--radius-std);
+            background: radial-gradient(circle at 50% 42%, #2E2719 0%, #1A1A1A 68%);
+            color: white; contain: layout paint;
+        }
+        .story-stage::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-gold); z-index: 3; }
+        .story-skip {
+            position: absolute; top: 14px; right: 14px; z-index: 4;
+            font-size: 0.75rem; color: #ccc; text-decoration: none;
+            padding: 6px 10px; border-radius: 50px; background: rgba(255,255,255,0.08);
+        }
+        .story-text { position: absolute; top: max(7%, 58px); left: 0; right: 0; text-align: center; padding: 0 20px; z-index: 2; }
+        .story-kicker { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--color-gold); margin-bottom: 8px; font-weight: 600; }
+        .story-caps { position: relative; }
+        .story-cap { font-family: var(--font-royal); font-size: 1.05rem; line-height: 1.35; margin-bottom: 4px; }
+        .story-spice {
+            position: absolute; width: calc(var(--size) * 1.2px); height: calc(var(--size) * 1.2px);
+            transform: rotate(var(--r)); z-index: 1;
+        }
+        .story-dust { position: absolute; left: 50%; top: 42%; width: 0; height: 0; z-index: 1; }
+        .story-dust i {
+            position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0;
+            background: radial-gradient(circle at 35% 35%, #E8C068, #B07A2E 70%);
+        }
+        .story-stream {
+            position: absolute; left: 50%; width: 10px; margin-left: -5px; z-index: 1;
+            background: linear-gradient(#E0B65E, #A8732C); border-radius: 5px;
+            transform-origin: top center; opacity: 0;
+        }
+        .story-jar { position: absolute; left: 50%; bottom: 11%; width: 60%; max-width: 270px; transform: translateX(-50%); z-index: 2; }
+        .story-jar::after {
+            content: ''; position: absolute; left: 10%; right: 10%; bottom: 2%; height: 10%; z-index: -1;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.6), transparent 70%);
+        }
+        .story-jar img { width: 100%; height: auto; }
+        .story-shine {
+            position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+            -webkit-mask-image: url('biriyani-masala-480.webp'); mask-image: url('biriyani-masala-480.webp');
+            -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+        }
+        .story-shine span {
+            position: absolute; top: 0; bottom: 0; left: 0; width: 35%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+            transform: translateX(-150%);
+        }
+        .story-cta {
+            position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); z-index: 3;
+            background: var(--color-gold); color: #000; font-weight: 700; text-decoration: none;
+            padding: 10px 22px; border-radius: 50px; font-size: 0.9rem; white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }
+
+        /* Animated version */
+        .spice-story.is-animated .story-cap {
+            position: absolute; left: 0; right: 0; top: 0;
+            font-size: 1.6rem; line-height: 1.25; opacity: 0;
+        }
+        .spice-story.is-animated .story-spice,
+        .spice-story.is-animated .story-dust i,
+        .spice-story.is-animated .story-jar,
+        .spice-story.is-animated .story-stream { will-change: transform, opacity; }
+        .spice-story.is-animated .story-cta { opacity: 0; }
+        body.lang-ml .spice-story.is-animated .story-cap { font-size: 1.3rem; line-height: 1.45; }
+        body.lang-ml .story-kicker { letter-spacing: 0; }
+
+        @media (min-width: 1024px) {
+            .spice-story { padding: 0 0 40px; }
+            .story-stage { height: 600px; min-height: 0; }
+            .story-spice { width: calc(var(--size) * 1.45px); height: calc(var(--size) * 1.45px); }
+            .story-jar { width: 26%; max-width: 280px; bottom: 9%; }
+            .spice-story.is-animated .story-cap { font-size: 2.2rem; }
+            .story-cap { font-size: 1.4rem; }
+        }
+
+        /* ============================
            16. DESKTOP OPTIMIZATIONS
            ============================ */
         @media (min-width: 1024px) {
@@ -724,6 +806,62 @@
             <div class="trust-card"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span data-i18n="trust.support">Support</span></div>
             <div class="trust-card"><i class="ph ph-truck" aria-hidden="true"></i><span data-i18n="trust.ship">Fast Ship</span></div>
         </div>
+
+
+        <section id="spice-story" class="spice-story" aria-labelledby="story-kicker">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                <defs>
+                    <symbol id="sp-cardamom" viewBox="0 0 100 100"><path d="M50 4 C76 18 78 76 50 96 C22 76 24 18 50 4Z" fill="#8C9B47"/><path d="M50 10 C60 36 60 70 50 90 M38 22 C42 44 42 70 40 84 M62 22 C58 44 58 70 60 84" stroke="#69772F" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+                    <symbol id="sp-cinnamon" viewBox="0 0 100 100"><rect x="6" y="36" width="86" height="28" rx="8" fill="#9A5528"/><path d="M14 44 H84 M14 56 H84" stroke="#7A3F1C" stroke-width="3" stroke-linecap="round"/><ellipse cx="90" cy="50" rx="7" ry="14" fill="#6E3716"/><path d="M90 42 C84 46 84 54 90 58" stroke="#B36B3A" stroke-width="2.5" fill="none"/></symbol>
+                    <symbol id="sp-clove" viewBox="0 0 100 100"><path d="M50 44 L47 94" stroke="#5A3219" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="30" r="10" fill="#4A2A16"/><circle cx="62" cy="30" r="10" fill="#4A2A16"/><circle cx="50" cy="18" r="10" fill="#4A2A16"/><circle cx="50" cy="40" r="10" fill="#4A2A16"/><circle cx="50" cy="29" r="9" fill="#7A4826"/></symbol>
+                    <symbol id="sp-star" viewBox="0 0 100 100"><g fill="#7A3F1D"><ellipse cx="50" cy="26" rx="9" ry="22"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(45 50 50)"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(90 50 50)"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(135 50 50)"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(225 50 50)"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(270 50 50)"/><ellipse cx="50" cy="26" rx="9" ry="22" transform="rotate(315 50 50)"/></g><g fill="#C98E4E"><ellipse cx="50" cy="24" rx="3.5" ry="7"/><ellipse cx="50" cy="24" rx="3.5" ry="7" transform="rotate(90 50 50)"/><ellipse cx="50" cy="24" rx="3.5" ry="7" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="3.5" ry="7" transform="rotate(270 50 50)"/></g><circle cx="50" cy="50" r="7" fill="#5C2E14"/></symbol>
+                    <symbol id="sp-bay" viewBox="0 0 100 100"><path d="M6 54 C30 18 74 18 96 46 C70 80 30 84 6 54Z" fill="#7D8B46"/><path d="M8 54 C40 46 70 44 94 47" stroke="#5E6B2E" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+                    <symbol id="sp-pepper" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#4E3A2C"/><path d="M24 48 C34 40 42 58 54 50 C64 44 70 56 78 50" stroke="#6B5240" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="34" r="9" fill="#FFFFFF" fill-opacity="0.22"/></symbol>
+                    <symbol id="sp-fennel" viewBox="0 0 100 100"><path d="M50 6 C64 26 64 74 50 94 C36 74 36 26 50 6Z" fill="#B0AA5E"/><path d="M50 12 V88 M44 20 C42 44 42 64 45 82 M56 20 C58 44 58 64 55 82" stroke="#8C8740" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+                    <symbol id="sp-curry" viewBox="0 0 100 100"><path d="M50 4 C80 36 74 74 50 96 C26 74 20 36 50 4Z" fill="#3F7A2E"/><path d="M50 10 V92 M50 34 L64 24 M50 52 L66 42 M50 70 L62 62 M50 34 L36 24 M50 52 L34 42 M50 70 L38 62" stroke="#2B5820" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+                </defs>
+            </svg>
+
+            <div class="story-stage">
+                <a href="#product-container" class="story-skip" data-story-skip><span data-i18n="st.skip">Skip to shop</span> →</a>
+
+                <div class="story-text">
+                    <p class="story-kicker" id="story-kicker" data-i18n="st.kicker">From spice to jar</p>
+                    <div class="story-caps">
+                        <p class="story-cap" data-i18n="st.c1">Whole spices, carefully selected</p>
+                        <p class="story-cap" data-i18n="st.c2">Blended to Chef Samad's recipe</p>
+                        <p class="story-cap" data-i18n="st.c3">Sealed fresh in every jar</p>
+                    </div>
+                </div>
+
+                <div class="story-spices">
+                    <svg class="story-spice" style="left:9%;top:30%;--size:50;--r:-20deg" aria-hidden="true" focusable="false"><use href="#sp-cardamom"></use></svg>
+                    <svg class="story-spice" style="left:66%;top:27%;--size:92;--r:25deg" aria-hidden="true" focusable="false"><use href="#sp-cinnamon"></use></svg>
+                    <svg class="story-spice" style="left:25%;top:47%;--size:44;--r:40deg" aria-hidden="true" focusable="false"><use href="#sp-clove"></use></svg>
+                    <svg class="story-spice" style="left:80%;top:47%;--size:62;--r:10deg" aria-hidden="true" focusable="false"><use href="#sp-star"></use></svg>
+                    <svg class="story-spice" style="left:3%;top:58%;--size:72;--r:-35deg" aria-hidden="true" focusable="false"><use href="#sp-bay"></use></svg>
+                    <svg class="story-spice" style="left:42%;top:33%;--size:24;--r:0deg" aria-hidden="true" focusable="false"><use href="#sp-pepper"></use></svg>
+                    <svg class="story-spice" style="left:57%;top:40%;--size:36;--r:60deg" aria-hidden="true" focusable="false"><use href="#sp-fennel"></use></svg>
+                    <svg class="story-spice" style="left:84%;top:68%;--size:60;--r:20deg" aria-hidden="true" focusable="false"><use href="#sp-curry"></use></svg>
+                    <svg class="story-spice" style="left:12%;top:78%;--size:44;--r:50deg" aria-hidden="true" focusable="false"><use href="#sp-cardamom"></use></svg>
+                    <svg class="story-spice" style="left:13%;top:42%;--size:44;--r:-15deg" aria-hidden="true" focusable="false"><use href="#sp-star"></use></svg>
+                    <svg class="story-spice" style="left:86%;top:86%;--size:38;--r:-30deg" aria-hidden="true" focusable="false"><use href="#sp-clove"></use></svg>
+                    <svg class="story-spice" style="left:52%;top:27%;--size:20;--r:0deg" aria-hidden="true" focusable="false"><use href="#sp-pepper"></use></svg>
+                    <svg class="story-spice" style="left:30%;top:30%;--size:46;--r:-50deg" aria-hidden="true" focusable="false"><use href="#sp-curry"></use></svg>
+                    <svg class="story-spice" style="left:72%;top:60%;--size:22;--r:0deg" aria-hidden="true" focusable="false"><use href="#sp-pepper"></use></svg>
+                </div>
+
+                <div class="story-dust" aria-hidden="true"></div>
+                <div class="story-stream" aria-hidden="true"></div>
+
+                <div class="story-jar">
+                    <img src="biriyani-masala-480.webp" alt="Samad Biriyani Masala jar" width="480" height="480" loading="lazy" decoding="async">
+                    <div class="story-shine" aria-hidden="true"><span></span></div>
+                </div>
+
+                <a href="#product-container" class="story-cta" data-story-cta><span data-i18n="st.cta">Shop now</span> ↓</a>
+            </div>
+        </section>
 
         <section id="product-container" aria-label="Shop our masalas">
             <h2 class="section-header" data-i18n="shop.title">Royal Collection</h2>
@@ -1164,7 +1302,13 @@
         'm.sub': 'ഉൽപ്പന്ന തുക:',
         'm.shipping': 'ഷിപ്പിംഗ്:',
         'm.total': 'ആകെ:',
-        'm.confirm': 'ഓർഡർ സ്ഥിരീകരിക്കുക'
+        'm.confirm': 'ഓർഡർ സ്ഥിരീകരിക്കുക',
+        'st.kicker': 'മസാലയിൽ നിന്ന് ജാറിലേക്ക്',
+        'st.c1': 'ശ്രദ്ധയോടെ തിരഞ്ഞെടുത്ത മുഴു മസാലകൾ',
+        'st.c2': 'ഷെഫ് സമദിന്റെ കൂട്ടിൽ തയ്യാറാക്കിയത്',
+        'st.c3': 'ഓരോ ജാറിലും ഫ്രഷ് ആയി അടച്ചത്',
+        'st.skip': 'നേരെ ഷോപ്പിലേക്ക്',
+        'st.cta': 'ഇപ്പോൾ വാങ്ങൂ'
     };
 
     // Strings used only from JavaScript.
@@ -1835,6 +1979,60 @@
         showToast(t('toast.addedMany', { items: added.join(', ') }));
         openModal();
     }
+
+    // =====================================================================
+    // SPICE STORY: load GSAP only when the section is close, and never for
+    // visitors who prefer reduced motion (they keep the static layout).
+    // =====================================================================
+    (function () {
+        const section = document.getElementById('spice-story');
+        if (!section) return;
+
+        section.addEventListener('click', e => {
+            const link = e.target.closest('[data-story-skip], [data-story-cta]');
+            if (!link) return;
+            e.preventDefault();
+            track(link.hasAttribute('data-story-skip') ? 'story_skip' : 'story_cta', {});
+            document.getElementById('product-container').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const el = document.createElement('script');
+                el.src = src; el.async = true;
+                el.onload = resolve; el.onerror = reject;
+                document.head.appendChild(el);
+            });
+        }
+
+        let started = false;
+        function start() {
+            if (started) return;
+            started = true;
+            loadScript('js/gsap.min.js')
+                .then(() => loadScript('js/ScrollTrigger.min.js'))
+                .then(() => loadScript('js/spice-story.js'))
+                .then(() => window.initSpiceStory && window.initSpiceStory(section, { track: track }))
+                .catch(() => { /* keep the static version */ });
+        }
+
+        // Wait for the page itself to finish loading so the animation never
+        // competes with the first screen (hero, products) for bandwidth.
+        function whenPageLoaded(fn) {
+            if (document.readyState === 'complete') fn();
+            else window.addEventListener('load', fn, { once: true });
+        }
+
+        whenPageLoaded(() => {
+            const io = new IntersectionObserver(entries => {
+                if (entries.some(en => en.isIntersecting)) { io.disconnect(); start(); }
+            }, { rootMargin: '600px 0px' });
+            io.observe(section);
+        });
+    })();
 
     // --- INIT ---
     restoreWishlistUI();
